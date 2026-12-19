@@ -358,6 +358,41 @@ h1,h2,h3,p{margin:0}
 .card2 h3{font:700 19px/1.2 Changa,sans-serif}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #2e3135;font-size:15px}
 .kv span{color:var(--muted)}
+:root[data-g=f]{--bg:#1c1017;--card:#2b1823;--card2:#24141d;--line:#432a37;--ink:#fdf0f6;--ink2:#e8c9d7;--muted:#ae8c9c;--a:#ec5f92}
+:root[data-g=f] body,:root[data-g=f] .sheet,:root[data-g=f] .ov{background-image:radial-gradient(rgba(255,182,213,.06) .8px,transparent 1.3px),radial-gradient(rgba(255,182,213,.04) .8px,transparent 1.3px)}
+[data-g=f] .dayhead,[data-g=f] .tcard{background:linear-gradient(180deg,#361e2c,#281621);border-color:var(--line)}
+[data-g=f] .mach{background:linear-gradient(180deg,#371f2d,#29161f);border-color:#4c2f3f;box-shadow:inset 0 1px 0 rgba(255,200,225,.08),0 2px 0 rgba(0,0,0,.35)}
+[data-g=f] .mach::before,[data-g=f] .mach::after{background:#8f6277}
+[data-g=f] .mach .no,[data-g=f] .ib{background:#21121a;border-color:#4f3242}
+[data-g=f] .tag,[data-g=f] .chips button,[data-g=f] .restpick button,[data-g=f] .exchips button,[data-g=f] .opt,[data-g=f] .wdays button,[data-g=f] .mb,[data-g=f] .sc,[data-g=f] .pkr .ck{border-color:#5a3949}
+[data-g=f] .btn,[data-g=f] .rs button,[data-g=f] .rest .rb button,[data-g=f] .slot .tday{background:#3c2332;border-color:#5d3c4e}
+[data-g=f] .fld input,[data-g=f] .fld select,[data-g=f] .search,[data-g=f] .pick select,[data-g=f] .pick input,[data-g=f] .crsel,[data-g=f] .bdh input,[data-g=f] .bctl input,[data-g=f] .bwc input,[data-g=f] .bwrow input,[data-g=f] .wt input{background-color:#23121b;border-color:#5a3949}
+[data-g=f] .tabs{background:rgba(28,16,23,.94);border-top-color:#3c2332}
+[data-g=f] .tabs button[aria-current=page] svg .f{fill:#ec5f92}
+[data-g=f] .board{background:#3b1a2d;border-color:#d4a48a}
+[data-g=f] .coach{background:#3a1a2c;border-color:#62304a;color:#fde4ef}
+[data-g=f] .coach .btn{background:#5a2a43;border-color:#7a3d5c}
+[data-g=f] .coach svg{stroke:#f6a9c8}
+[data-g=f] .rest{background:#2b1823;border-color:#4f3242}
+[data-g=f] .rest svg circle:first-child{fill:#3c2332}
+[data-g=f] .week::before{background:linear-gradient(#f6dbe6,#c08fa6 55%,#d9adc0)}
+[data-g=f] .wk::before{background:linear-gradient(90deg,#8f6277,#efc9da,#8f6277)}
+[data-g=f] .cd{background:#24141d;border-color:#40283a}
+[data-g=f] .cd.sel{border-color:#ec5f92;box-shadow:0 0 0 1px #ec5f92;background:#33202b}
+[data-g=f] .mv .tr{background:#3c2332}
+[data-g=f] .mv .zone{background:rgba(236,95,146,.2);border-color:rgba(236,95,146,.55)}
+[data-g=f] .mv .fill{background:#fdf0f6}[data-g=f] .mv .fill.low{background:#ae8c9c}
+[data-g=f] .opt[aria-pressed=true],[data-g=f] .wdays button[aria-pressed=true],[data-g=f] .exchips button[aria-pressed=true],[data-g=f] .restpick button[aria-pressed=true],[data-g=f] .steps i.on,[data-g=f] .pkr.on .ck{background:#ec5f92;border-color:#ec5f92;color:#fff}
+[data-g=f] .steps i{background:#40283a}
+[data-g=f] .toast{background:#fde3ee;color:#2a0f1f}
+[data-g=f] .pr{background:rgba(28,10,20,.86)}
+[data-g=f] .empty,[data-g=f] .restcard,[data-g=f] .newex{border-color:#5d3c4e}
+[data-g=f] .slot .ok{background:#fdf0f6}
+[data-g=f] .srow .prb,[data-g=f] .sc i{background:#ec5f92;color:#fff}
+[data-g=f] .sc.isPR{border-color:#ec5f92}
+[data-g=f] .tile em.up,[data-g=f] .bwbig em.g{color:#7fe0c0}
+[data-g=f] .cd.now{border-color:#ae8c9c}
+
 
 
 </style>
@@ -431,7 +466,15 @@ const CAT={
 
 let EX={},DAYS=[],SCHED={};
 const PALETTE=[['#d6362f','#e0483f','#fff'],['#2462b0','#3a7ad0','#fff'],['#ebb01c','#ebb01c','#141414'],['#2b8a57','#35a368','#fff'],['#101113','#d3d6da','#141414'],['#e9e9e6','#e9e9e6','#141414'],['#7a7f86','#a3a8ae','#141414']];
-const numC=c=>(c==='#ebb01c'||c==='#e9e9e6'||c==='#7a7f86')?'#141414':'#fff';
+const lum=h=>{const n=parseInt(String(h).slice(1),16);const c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const numC=c=>lum(c)>.45?'#141414':'#fff';
+const PALF=[['#e0457b','#ec5f92'],['#9b6ad6','#b488ea'],['#f3a683','#f3a683'],['#4fbf9f','#5fd0ae'],['#f2b8d2','#f2b8d2'],['#7a2d58','#c05a8c'],['#c9a0b4','#d9b6c7']];
+const PLF={25:'#e0457b',20:'#9b6ad6',15:'#f3a683',10:'#4fbf9f',5:'#f6e6ee',2.5:'#e0457b',1.25:'#e2cbd6',1:'#b98aa2',0.5:'#8f6a7c'};
+function F(){const d=ui.ob||ui.st;const p=d?d.p:S.profile;return !!p&&p.sex==='f'}
+const g=(m,f)=>F()?f:m;
+function pal(){return (F()?PALF:PALETTE.map(x=>[x[0],x[1]])).map(x=>[x[0],x[1],lum(x[1])>.45?'#141414':'#fff'])}
+const plC=w=>(F()?PLF:PL)[w];
+function applyTheme(){const f=F();document.documentElement.dataset.g=f?'f':'m';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=f?'#1c1017':'#141517'}
 const EQ=['جهاز','كيبل','دمبل','بار','سميث','وزن الجسم'];
 const GOALS=['تضخيم','تنشيف','قوة','لياقة عامة'],LVLS=['مبتدئ','متوسط','متقدم'];
 const TPL=[
@@ -472,7 +515,7 @@ function applyProgram(){
   const P=S.program;if(!P||!Array.isArray(P.days))return;
   P.days.sort((a,b)=>wkOrd(a.wd)-wkOrd(b.wd));
   P.days.forEach((d,i)=>{
-    const p=PALETTE[i%PALETTE.length];
+    const p=pal()[i%PALETTE.length];
     d.ex=(d.ex||[]).filter(x=>x&&EX[x.id]);
     d.ex.forEach(x=>{const lo=+x.lo||EX[x.id].lo,hi=Math.max(+x.hi||EX[x.id].hi,lo);EX[x.id]=Object.assign({},EX[x.id],{lo:lo,hi:hi,sets:Math.max(1,+x.sets||3)})});
     DAYS.push({name:d.name||('اليوم '+(i+1)),wd:d.wd,c:p[0],a:p[1],t:p[2],ex:d.ex.map(x=>x.id)});
@@ -511,12 +554,12 @@ const unit=id=>EX[id].sec?'ث':'';
 const setTxt=(id,s)=>(EX[id].bw&&!(s.w>0)?'':fw(s.w)+' × ')+s.r+(EX[id].sec?'ث':'');
 
 function disc(fill,num,tc,size){
-  return '<svg viewBox="0 0 100 100" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="'+fill+'"/><circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="2"/><circle cx="50" cy="50" r="39" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/><circle cx="50" cy="50" r="15" fill="#c9ccd1"/><circle cx="50" cy="50" r="15" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2"/><circle cx="50" cy="50" r="7" fill="#141517"/>'+(num!=null?'<text x="50" y="31" text-anchor="middle" font-family="Changa,sans-serif" font-weight="700" font-size="21" fill="'+tc+'">'+num+'</text>':'')+'</svg>';
+  return '<svg viewBox="0 0 100 100" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="'+fill+'"/><circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="2"/><circle cx="50" cy="50" r="39" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/><circle cx="50" cy="50" r="15" fill="'+(F()?'#efcfc3':'#c9ccd1')+'"/><circle cx="50" cy="50" r="15" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2"/><circle cx="50" cy="50" r="7" fill="'+(F()?'#1c1017':'#141517')+'"/>'+(num!=null?'<text x="50" y="31" text-anchor="middle" font-family="Changa,sans-serif" font-weight="700" font-size="21" fill="'+tc+'">'+num+'</text>':'')+'</svg>';
 }
-function ghost(size){return '<svg viewBox="0 0 100 100" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#141517" stroke="#5a5e64" stroke-width="2.5" stroke-dasharray="7 7"/><circle cx="50" cy="50" r="7" fill="none" stroke="#5a5e64" stroke-width="2.5"/></svg>'}
+function ghost(size){return '<svg viewBox="0 0 100 100" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="'+(F()?'#1c1017':'#141517')+'" stroke="'+(F()?'#7a5266':'#5a5e64')+'" stroke-width="2.5" stroke-dasharray="7 7"/><circle cx="50" cy="50" r="7" fill="none" stroke="'+(F()?'#7a5266':'#5a5e64')+'" stroke-width="2.5"/></svg>'}
 function btnDisc(w,size){
   const fs=w>=10?34:w===5?36:26;
-  return '<svg viewBox="0 0 100 100" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="'+PL[w]+'"/><circle cx="50" cy="50" r="48" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><text x="50" y="'+(50+fs*0.36)+'" text-anchor="middle" font-family="Changa,sans-serif" font-weight="800" font-size="'+fs+'" fill="'+PT[w]+'">'+fw(w)+'</text></svg>';
+  return '<svg viewBox="0 0 100 100" width="'+size+'" height="'+size+'" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="'+plC(w)+'"/><circle cx="50" cy="50" r="48" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><text x="50" y="'+(50+fs*0.36)+'" text-anchor="middle" font-family="Changa,sans-serif" font-weight="800" font-size="'+fs+'" fill="'+numC(plC(w))+'">'+fw(w)+'</text></svg>';
 }
 const CHECK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const XI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -540,16 +583,16 @@ function prFlags(id){let b=null;const f=new Set();for(const s of sessions())for(
 function prCount(){let n=0;for(const id in EX){let b=null;for(const s of sessions())for(const x of (s.sets[id]||[])){if(isPR(b,+x.w||0,+x.r||0))n++;if(!b||(+x.w||0)>b.w||((+x.w||0)===b.w&&(+x.r||0)>b.r))b={w:+x.w||0,r:+x.r||0}}}return n}
 function coach(id){
   const e=EX[id],l=lastFor(id);
-  if(!l)return {t:e.bw?'أول مرة تسجله. ركز على الحركة الصحيحة قبل العدد.':'أول مرة تسجله. ابدأ بوزن خفيف تقدر تكمل فيه '+e.hi+' تكرار بحركة نظيفة.',w:null};
+  if(!l)return {t:e.bw?g('أول مرة تسجله. ركز على الحركة الصحيحة قبل العدد.','أول مرة تسجلينه. ركزي على الحركة الصحيحة قبل العدد.'):g('أول مرة تسجله. ابدأ بوزن خفيف تقدر تكمل فيه ','أول مرة تسجلينه. ابدئي بوزن خفيف تقدرين تكملين فيه ')+e.hi+' تكرار بحركة نظيفة.',w:null};
   const top=Math.max(...l.sets.map(s=>+s.w||0));const ts=l.sets.filter(s=>(+s.w||0)===top);
   const allTop=ts.length>=2&&ts.every(s=>s.r>=e.hi);const under=ts.some(s=>s.r<e.lo);
   if(e.bw&&!(top>0)){
-    if(allTop)return {t:'آخر مرة وصلت '+e.hi+unit(id)+' في كل الجولات. زِد شوي اليوم أو أضف وزن خفيف.',w:null};
-    return {t:'آخر مرة كان أفضل شي '+Math.max(...l.sets.map(s=>s.r))+unit(id)+'. حاول تتعداه.',w:null};
+    if(allTop)return {t:g('آخر مرة وصلت ','آخر مرة وصلتي ')+e.hi+unit(id)+g(' في كل الجولات. زِد شوي اليوم أو أضف وزن خفيف.',' في كل الجولات. زيدي شوي اليوم أو أضيفي وزن خفيف.'),w:null};
+    return {t:'آخر مرة كان أفضل شي '+Math.max(...l.sets.map(s=>s.r))+unit(id)+g('. حاول تتعداه.','. حاولي تتعدينه.'),w:null};
   }
-  if(allTop)return {t:'كمّلت '+e.hi+' تكرار في كل الجولات آخر مرة. جرّب '+fw(top+2.5)+' كجم اليوم.',w:top+2.5,up:1};
-  if(under)return {t:'آخر مرة نزلت تحت '+e.lo+' تكرار. خلك على '+fw(top)+' كجم لين توصل '+e.lo+'–'+e.hi+'.',w:top};
-  return {t:'خلك على '+fw(top)+' كجم وحاول تزيد تكرار، لين توصل '+e.hi+' في كل الجولات.',w:top};
+  if(allTop)return {t:g('كمّلت ','كمّلتي ')+e.hi+g(' تكرار في كل الجولات آخر مرة. جرّب ',' تكرار في كل الجولات آخر مرة. جرّبي ')+fw(top+2.5)+' كجم اليوم.',w:top+2.5,up:1};
+  if(under)return {t:g('آخر مرة نزلت تحت ','آخر مرة نزلتي تحت ')+e.lo+g(' تكرار. خلك على ',' تكرار. خليكِ على ')+fw(top)+g(' كجم لين توصل ',' كجم لين توصلين ')+e.lo+'–'+e.hi+'.',w:top};
+  return {t:g('خلك على ','خليكِ على ')+fw(top)+g(' كجم وحاول تزيد تكرار، لين توصل ',' كجم وحاولي تزيدين تكرار، لين توصلين ')+e.hi+' في كل الجولات.',w:top};
 }
 function decompose(w){const out=[];let r=Math.round(w*100)/100;for(const d of DEN){while(r>=d-1e-9){out.push(d);r=Math.round((r-d)*100)/100}}return out}
 const curW=()=>Math.round(sum(ui.plates)*100)/100;
@@ -557,7 +600,7 @@ const curW=()=>Math.round(sum(ui.plates)*100)/100;
 /* ---------- persistence ---------- */
 const META=['settings','profile','program','custom','body'];
 function cleanState(){
-  if(S.profile){S.profile.name=clean(S.profile.name);['age','height'].forEach(k=>{S.profile[k]=+S.profile[k]||null});if(!GOALS.includes(S.profile.goal))S.profile.goal=null;if(!LVLS.includes(S.profile.level))S.profile.level=null}
+  if(S.profile){S.profile.sex=S.profile.sex==='f'?'f':S.profile.sex==='m'?'m':null;S.profile.name=clean(S.profile.name);['age','height'].forEach(k=>{S.profile[k]=+S.profile[k]||null});if(!GOALS.includes(S.profile.goal))S.profile.goal=null;if(!LVLS.includes(S.profile.level))S.profile.level=null}
   const c={};for(const id in (S.custom||{})){const x=S.custom[id];if(!/^c[a-z0-9]+$/.test(id)||!x)continue;c[id]={n:clean(x.n)||'تمرين',q:EQ.includes(x.q)?x.q:'جهاز',m:MUSN[x.m]?x.m:'chest',lo:+x.lo||8,hi:+x.hi||12,bw:x.bw?1:0,sec:x.sec?1:0}}S.custom=c;
   if(S.program){S.program.name=clean(S.program.name)||'جدولي';S.program.days=(S.program.days||[]).filter(d=>d&&d.wd>=0&&d.wd<=6).map(d=>({name:clean(d.name),wd:+d.wd,ex:(d.ex||[]).filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,sets:+x.sets||3,lo:+x.lo||0,hi:+x.hi||0}))}))}
   const b={};for(const k in (S.body||{})){const x=S.body[k];if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&x&&+x.kg>0)b[k]={kg:+x.kg,d:/^\d{4}-\d{2}-\d{2}$/.test(x.d)?x.d:k}}S.body=b;
@@ -566,7 +609,7 @@ function cleanState(){
 function persist(id){
   pend[id]=(pend[id]||0)+1;
   const run=()=>{const d=META.includes(id)?S[id]:S.sessions[id];return d?backend.set(id,clone(d)):backend.del(id)};
-  chain[id]=(chain[id]||Promise.resolve()).then(run).catch(e=>{toast(e&&e.code==='quota_exceeded'?'السجل امتلأ، ما انحفظ آخر تعديل.':'ما انحفظ آخر تعديل. تأكد من النت وجرّب مرة ثانية.')}).finally(()=>{pend[id]--});
+  chain[id]=(chain[id]||Promise.resolve()).then(run).catch(e=>{toast(e&&e.code==='quota_exceeded'?'السجل امتلأ، ما انحفظ آخر تعديل.':g('ما انحفظ آخر تعديل. تأكد من النت وجرّب مرة ثانية.','ما انحفظ آخر تعديل. تأكدي من النت وجرّبي مرة ثانية.'))}).finally(()=>{pend[id]--});
 }
 function useLocal(note){
   try{const x=JSON.parse(localStorage.getItem('gymlog.v1')||'null');if(x&&x.sessions)S={sessions:x.sessions,settings:Object.assign({rest:90},x.settings),profile:x.profile||null,program:x.program||null,custom:x.custom||{},body:x.body||{}}}catch(e){}
@@ -583,7 +626,7 @@ async function initStore(){
   if(!db||!uid)return useLocal(true);
   const col=db.collection('data/users/'+uid);
   backend={set:(id,d)=>col.doc(id).set(d),del:id=>col.doc(id).delete()};
-  const tm=setTimeout(()=>{if(!ready)setStatus('ما قدرت أوصل لسجلك للحين. تأكد من النت.')},10000);
+  const tm=setTimeout(()=>{if(!ready)setStatus(g('ما قدرت أوصل لسجلك للحين. تأكد من النت.','ما قدرت أوصل لسجلك للحين. تأكدي من النت.'))},10000);
   col.onSnapshot(snap=>{
     const ns={};let st=null;
     snap.docs.forEach(d=>{const x=d.data();if(!x)return;if(d.id==='settings')st=x;else if(META.includes(d.id)){if(!(pend[d.id]>0))S[d.id]=clone(x)}else if(x.k==='s')ns[d.id]=clone(x)});
@@ -621,7 +664,7 @@ function toast(msg,undo){
   h.appendChild(el);tt=setTimeout(()=>{h.innerHTML=''},4500);
 }
 function showPR(id,w,r){
-  const D=DAYS[ui.day!=null?ui.day:0]||{a:'#e0483f',c:'#d6362f'};const el=$('#pr');
+  const D=DAYS[ui.day!=null?ui.day:0]||{a:F()?'#ec5f92':'#e0483f',c:F()?'#e0457b':'#d6362f'};const el=$('#pr');
   el.style.setProperty('--a',D.a);
   el.innerHTML='<div class="in">'+disc(D.c,null,'#fff',180)+'<h2>رقم قياسي جديد</h2><p>'+EX[id].n+'</p><p class="d" style="font-size:26px;font-weight:700;color:var(--ink)" dir="ltr">'+setTxt(id,{w:w,r:r})+'</p></div>';
   el.hidden=false;buzz([60,40,120]);
@@ -657,7 +700,7 @@ function renderDay(){
   const el=$('#day');
   if(ui.day==null){
     let nx=null;for(let i=1;i<=7;i++){const d=new Date();d.setDate(d.getDate()+i);if(SCHED[d.getDay()]!=null&&DAYS[SCHED[d.getDay()]]){nx={di:SCHED[d.getDay()],wd:WD[d.getDay()]};break}}
-    el.innerHTML='<div class="restcard"><h2>'+(SCHED[new Date().getDay()]==null?'اليوم راحة':'يوم راحة')+'</h2><p>العضلة تكبر وأنت ترتاح، مو وأنت تتمرن. نام زين وكل بروتين.</p>'+(nx?'<button class="btn" data-day="'+nx.di+'">شوف تمرين '+nx.wd+': '+DAYS[nx.di].name+'</button>':'')+'</div>';
+    el.innerHTML='<div class="restcard"><h2>'+(SCHED[new Date().getDay()]==null?'اليوم راحة':'يوم راحة')+'</h2><p>'+g('العضلة تكبر وأنت ترتاح، مو وأنت تتمرن. نام زين وكل بروتين.','العضلة تكبر وأنتِ ترتاحين، مو وأنتِ تتمرنين. نامي زين وكلي بروتين.')+'</p>'+(nx?'<button class="btn" data-day="'+nx.di+'">'+g('شوف تمرين ','شوفي تمرين ')+''+nx.wd+': '+DAYS[nx.di].name+'</button>':'')+'</div>';
     return;
   }
   const D=DAYS[ui.day];if(!D){ui.day=null;return renderDay()}document.documentElement.style.setProperty('--a',D.a);document.documentElement.style.setProperty('--at',D.t);
@@ -696,9 +739,9 @@ function renderSheet(full){
     drawBar(false);
   }
   const c=coach(id);
-  $('#coach').innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9fd3b0" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h11a4 4 0 010 8h-3l-4 4v-4H4z"/></svg><div>'+c.t+(c.up&&curW()!==c.w?'<br><button class="btn" id="apply">ركّب '+fw(c.w)+' كجم</button>':'')+'</div>';
+  $('#coach').innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9fd3b0" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h11a4 4 0 010 8h-3l-4 4v-4H4z"/></svg><div>'+c.t+(c.up&&curW()!==c.w?'<br><button class="btn" id="apply">'+g('ركّب ','ركّبي ')+fw(c.w)+' كجم</button>':'')+'</div>';
   renderWeight();renderReps();
-  const sv=$('#save');sv.disabled=!ready;sv.textContent=ready?'سجّل الجولة '+(t.length+1):'أحمّل سجلك…';
+  const sv=$('#save');sv.disabled=!ready;sv.textContent=ready?g('سجّل الجولة ','سجّلي الجولة ')+(t.length+1):'أحمّل سجلك…';
   document.querySelectorAll('[data-rest]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rest===(S.settings.rest||90))));
   const flags=prFlags(id),k=sid(today());
   $('#tsets').innerHTML=t.length?'<h3>جولات اليوم</h3>'+t.map((s,i)=>'<div class="srow"><span class="n">جولة '+(i+1)+'</span><span class="v" dir="ltr">'+setTxt(id,s)+'</span>'+(flags.has(s.t)?'<span class="prb">رقم قياسي</span>':'')+'<button class="x" data-del="'+k+'|'+id+'|'+i+'" aria-label="احذف الجولة">'+XI+'</button></div>').join(''):'';
@@ -711,7 +754,7 @@ function renderWeight(){
   $('#wt').textContent=w>0?fw(w):(e.bw?'وزن الجسم':'0');
   $('#wt').style.fontSize=w>0||!e.bw?'':'34px';
   $('#wt-u').hidden=!(w>0)&&e.bw;
-  $('#wnote').textContent=e.q==='دمبل'?'وزن الدمبل الواحد':(e.q==='جهاز'||e.q==='كيبل')?'الوزن اللي على الجهاز':e.bw?'أضف أقراص لو تبي وزن إضافي':'';
+  $('#wnote').textContent=e.q==='دمبل'?'وزن الدمبل الواحد':(e.q==='جهاز'||e.q==='كيبل')?'الوزن اللي على الجهاز':e.bw?g('أضف أقراص لو تبي وزن إضافي','أضيفي أقراص لو تبين وزن إضافي'):'';
 }
 function renderReps(){
   const e=EX[ui.ex];$('#rv').textContent=ui.reps;
@@ -723,10 +766,10 @@ function drawBar(anim){
   const ts=ui.plates.map(p=>SIDE[p][1]+2);const tot=sum(ts),av=cx-ex-22,k=tot>av?av/tot:1;
   let x=cx,g='';
   ui.plates.forEach((p,i)=>{const h=SIDE[p][0],tw=SIDE[p][1]*k;x-=tw+2*k;
-    g+='<g class="pl'+(anim&&i===ui.plates.length-1?' new':'')+'" data-i="'+i+'"><rect x="'+x.toFixed(1)+'" y="'+(cy-h/2)+'" width="'+tw.toFixed(1)+'" height="'+h+'" rx="3" fill="'+PL[p]+'" stroke="rgba(0,0,0,.35)"/><rect x="'+(x+tw*.2).toFixed(1)+'" y="'+(cy-h/2+5)+'" width="'+Math.max(1.2,tw*.15).toFixed(1)+'" height="'+(h-10)+'" rx="1" fill="rgba(255,255,255,.22)"/></g>'});
-  const clip=ui.plates.length?'<rect x="'+(x-10).toFixed(1)+'" y="'+(cy-16)+'" width="8" height="32" rx="2" fill="#9aa0a6"/>':'';
+    g+='<g class="pl'+(anim&&i===ui.plates.length-1?' new':'')+'" data-i="'+i+'"><rect x="'+x.toFixed(1)+'" y="'+(cy-h/2)+'" width="'+tw.toFixed(1)+'" height="'+h+'" rx="3" fill="'+plC(p)+'" stroke="rgba(0,0,0,.35)"/><rect x="'+(x+tw*.2).toFixed(1)+'" y="'+(cy-h/2+5)+'" width="'+Math.max(1.2,tw*.15).toFixed(1)+'" height="'+(h-10)+'" rx="1" fill="rgba(255,255,255,.22)"/></g>'});
+  const clip=ui.plates.length?'<rect x="'+(x-10).toFixed(1)+'" y="'+(cy-16)+'" width="8" height="32" rx="2" fill="'+(F()?'#d9a9bd':'#9aa0a6')+'"/>':'';
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
-  svg.innerHTML='<defs><linearGradient id="stl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2d5d9"/><stop offset=".5" stop-color="#7d8288"/><stop offset="1" stop-color="#55595f"/></linearGradient></defs><ellipse cx="'+(W/2)+'" cy="142" rx="'+(W/2.3)+'" ry="5" fill="rgba(0,0,0,.35)"/><rect x="'+(cx+14)+'" y="'+(cy-7)+'" width="'+(W-cx-14)+'" height="14" fill="url(#stl)"/><rect x="'+cx+'" y="'+(cy-21)+'" width="14" height="42" rx="3" fill="url(#stl)"/><rect x="'+ex+'" y="'+(cy-11)+'" width="'+(cx-ex)+'" height="22" rx="5" fill="url(#stl)"/>'+g+clip;
+  svg.innerHTML='<defs><linearGradient id="stl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(F()?'#f6dbe6':'#d2d5d9')+'"/><stop offset=".5" stop-color="'+(F()?'#c08fa6':'#7d8288')+'"/><stop offset="1" stop-color="'+(F()?'#8f5d75':'#55595f')+'"/></linearGradient></defs><ellipse cx="'+(W/2)+'" cy="142" rx="'+(W/2.3)+'" ry="5" fill="rgba(0,0,0,.35)"/><rect x="'+(cx+14)+'" y="'+(cy-7)+'" width="'+(W-cx-14)+'" height="14" fill="url(#stl)"/><rect x="'+cx+'" y="'+(cy-21)+'" width="14" height="42" rx="3" fill="url(#stl)"/><rect x="'+ex+'" y="'+(cy-11)+'" width="'+(cx-ex)+'" height="22" rx="5" fill="url(#stl)"/>'+g+clip;
 }
 function logSet(){
   if(!ready||!ui.ex)return;
@@ -779,7 +822,7 @@ function renderLog(){
   let h='<div class="vh"><h2>السجل</h2><p>'+ss.length+' '+plS(ss.length)+' بالمجموع</p></div>'+
    '<div class="pick"><select id="lv-mode" aria-label="طريقة العرض"><option value="day"'+(m==='day'?' selected':'')+'>يوم</option><option value="week"'+(m==='week'?' selected':'')+'>أسبوع</option><option value="month"'+(m==='month'?' selected':'')+'>شهر</option></select>'+per+'</div>'+
    '<div class="nav"><button class="ib" data-shift="-1" aria-label="الفترة السابقة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button><h3>'+title+'</h3>'+(nextOff?'<span class="ib ghostb"></span>':'<button class="ib" data-shift="1" aria-label="الفترة الجاية"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>')+'</div>'+
-   (a!==today()&&!(rng(m,today())[0].getTime()===r[0].getTime())?'<button class="btn tod" data-tod="1">ارجع لليوم</button>':'');
+   (a!==today()&&!(rng(m,today())[0].getTime()===r[0].getTime())?'<button class="btn tod" data-tod="1">'+g('ارجع لليوم','ارجعي لليوم')+'</button>':'');
   if(m!=='day')h+='<div class="tiles sum"><div class="tile"><b class="d">'+S1.n+delta(S1.n,S0.n)+'</b><span>'+plS(S1.n)+'</span></div><div class="tile"><b class="d" dir="ltr">'+nf(S1.vol)+'</b><span>كجم حجم '+delta(S1.vol,S0.vol,1)+'</span></div><div class="tile"><b class="d">'+S1.prs+'</b><span>رقم قياسي</span></div></div><p class="cmp">'+cmp+'</p>';
   if(m==='month'){
     const f=r[0],lead=(f.getDay()+1)%7,nd=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),inMonth=x=>x>=ymd(r[0])&&x<ymd(r[1]);
@@ -803,12 +846,12 @@ function renderStats(){
   const goodN=Math.max(1,DAYS.length-1);
   let streak=0;for(let i=weeks.length-1;i>=0;i--){if(weeks[i].list.length>=goodN)streak++;else if(i===weeks.length-1)continue;else break}
   let h='<div class="vh"><h2>الأرقام</h2><p>هذا الأسبوع وما قبله</p></div>';
-  h+='<div class="tiles"><div class="tile"><b class="d" dir="ltr">'+thisWeek.length+'/'+DAYS.length+'</b><span>جلسات هذا الأسبوع</span></div><div class="tile"><b class="d">'+streak+'</b><span>أسابيع ملتزمة ورا بعض</span></div><div class="tile"><b class="d">'+prCount()+'</b><span>رقم قياسي كسرته</span></div></div>';
+  h+='<div class="tiles"><div class="tile"><b class="d" dir="ltr">'+thisWeek.length+'/'+DAYS.length+'</b><span>جلسات هذا الأسبوع</span></div><div class="tile"><b class="d">'+streak+'</b><span>أسابيع ملتزمة ورا بعض</span></div><div class="tile"><b class="d">'+prCount()+'</b><span>'+g('رقم قياسي كسرته','رقم قياسي كسرتيه')+'</span></div></div>';
   h+='<div class="panel"><h3>رف الالتزام</h3><p class="sub">كل قرص جلسة. الأسبوع الملتزم '+goodN+' '+plS(goodN)+' أو أكثر.</p><div class="rack">'+weeks.map(w=>'<div class="wk'+(w.list.length>=goodN?' good':'')+'"><span>'+fmtS.format(w.a)+'</span>'+w.list.map(s=>'<i style="background:'+((dayInfo(s)||{c:'#555'}).c)+((dayInfo(s)||{}).c==='#101113'?';outline:1px solid #555':'')+'"></i>').join('')+'</div>').join('')+'</div></div>';
   const bk=bodyPanel();
   const logged=Object.keys(EX).filter(id=>hist(id).length);
   h+=bk;
-  if(!logged.length){el.innerHTML=h+'<div class="empty" style="margin-top:14px">سجّل أول جولة وتطلع هنا رسوم تطورك وأرقامك القياسية.</div>';drawBW();return}
+  if(!logged.length){el.innerHTML=h+'<div class="empty" style="margin-top:14px">'+g('سجّل','سجّلي')+' أول جولة وتطلع هنا رسوم تطورك وأرقامك القياسية.</div>';drawBW();return}
   if(!ui.statEx||!logged.includes(ui.statEx)){let lt=0;logged.forEach(id=>{const s=allSets(id);const t=Math.max(...s.map(x=>x.t||0));if(t>=lt){lt=t;ui.statEx=id}})}
   const se=EX[ui.statEx];
   h+='<div class="panel"><h3>تطورك</h3><p class="sub">'+(se.bw?'أفضل تكرار في كل جلسة':'قوتك التقديرية لتكرار واحد (1RM) في كل جلسة')+'</p><div class="exchips">'+logged.map(id=>'<button data-sx="'+id+'" aria-pressed="'+(id===ui.statEx)+'">'+EX[id].n+(logged.filter(j=>EX[j].n===EX[id].n).length>1?' ('+EX[id].q+')':'')+'</button>').join('')+'</div><select class="crsel" id="cr" aria-label="فترة الرسم">'+[['all','كل الفترة'],['6','آخر 6 شهور'],['3','آخر 3 شهور'],['1','آخر شهر']].map(o=>'<option value="'+o[0]+'"'+((ui.cr||'all')===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><div class="board"><svg id="chart" role="img" aria-label="رسم التطور"></svg></div></div>';
@@ -821,7 +864,7 @@ function drawChart(){
   const svg=$('#chart');if(!svg||!ui.statEx||!EX[ui.statEx])return;const id=ui.statEx;
   let cut='';if(ui.cr&&ui.cr!=='all'){const c=new Date();c.setMonth(c.getMonth()-(+ui.cr));cut=ymd(c)}
   const pts=hist(id).filter(x=>x.date>=cut).map(x=>({d:x.date,v:Math.max(...x.sets.map(s=>e1(+s.w||0,+s.r||0)))}));
-  chalk(svg,pts,'ما فيه تسجيل لهالتمرين في هالفترة','سجّل جلسة ثانية عشان يطلع الخط');
+  chalk(svg,pts,'ما فيه تسجيل لهالتمرين في هالفترة',g('سجّل','سجّلي')+' جلسة ثانية عشان يطلع الخط');
 }
 function chalk(svg,pts,emptyTxt,oneTxt){
   if(!pts.length){svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="14" fill="rgba(245,245,240,.75)">'+emptyTxt+'</text>';return}
@@ -849,10 +892,10 @@ function bodyList(){return Object.keys(S.body||{}).sort().map(k=>({d:k,v:S.body[
 function renderBWCard(){
   const el=$('#bwcard');if(!el)return;
   if(!S.profile||!S.program||S.body[wkKey()]){el.innerHTML='';return}
-  el.innerHTML='<div class="bwc"><div><b>وزنك هالأسبوع</b><span>مرة بالأسبوع تكفي، والأفضل الصبح.</span></div><input id="bw-in" type="text" inputmode="decimal" placeholder="كجم" aria-label="وزنك بالكيلو"><button class="btn" id="bw-save">سجّل</button></div>';
+  el.innerHTML='<div class="bwc"><div><b>وزنك هالأسبوع</b><span>مرة بالأسبوع تكفي، والأفضل الصبح.</span></div><input id="bw-in" type="text" inputmode="decimal" placeholder="كجم" aria-label="وزنك بالكيلو"><button class="btn" id="bw-save">'+g('سجّل','سجّلي')+'</button></div>';
 }
 function saveBW(v){
-  const kg=num(v,25,300);if(kg==null)return toast('اكتب وزن صحيح بالكيلو.');
+  const kg=num(v,25,300);if(kg==null)return toast(g('اكتب وزن صحيح بالكيلو.','اكتبي وزن صحيح بالكيلو.'));
   S.body[wkKey()]={kg:kg,d:today()};persist('body');toast('سجلت وزنك: '+fw(kg)+' كجم');
   renderBWCard();if(ui.tab==='stats')renderStats();
 }
@@ -863,11 +906,11 @@ function bodyPanel(){
   const tw=S.body[wkKey()];
   let x='<div class="panel"><h3>وزن جسمك</h3><p class="sub">تسجيل أسبوعي'+(goal?'، وهدفك '+goal:'')+'</p>';
   if(cur!=null)x+='<div class="bwbig"><div><b class="d" dir="ltr">'+fw(cur)+'</b><span>كجم الحين</span></div>'+(prev!=null?'<div>'+dl(cur,prev)+'<span>عن الأسبوع اللي قبله</span></div>':'')+(L.length>1?'<div>'+dl(cur,first)+'<span>من أول تسجيل</span></div>':'')+(bmi?'<div><em class="d">'+fw(Math.round(bmi*10)/10)+'</em><span>مؤشر كتلة الجسم</span></div>':'')+'</div>';
-  x+='<div class="bwrow"><input id="bw-in2" type="text" inputmode="decimal" placeholder="'+(tw?'عدّل وزن هالأسبوع ('+fw(tw.kg)+')':'وزن هالأسبوع بالكيلو')+'" aria-label="وزن هالأسبوع"><button class="btn" id="bw-save2">سجّل</button></div>';
+  x+='<div class="bwrow"><input id="bw-in2" type="text" inputmode="decimal" placeholder="'+(tw?'عدّل وزن هالأسبوع ('+fw(tw.kg)+')':'وزن هالأسبوع بالكيلو')+'" aria-label="وزن هالأسبوع"><button class="btn" id="bw-save2">'+g('سجّل','سجّلي')+'</button></div>';
   if(L.length)x+='<div class="board" style="margin-top:12px"><svg id="bwchart" role="img" aria-label="رسم وزن الجسم"></svg></div>';
   return x+'</div>';
 }
-function drawBW(){const svg=$('#bwchart');if(svg)chalk(svg,bodyList(),'سجّل وزنك ويطلع هنا','سجّل الأسبوع الجاي عشان يطلع الخط')}
+function drawBW(){const svg=$('#bwchart');if(svg)chalk(svg,bodyList(),g('سجّل','سجّلي')+' وزنك ويطلع هنا',g('سجّل','سجّلي')+' الأسبوع الجاي عشان يطلع الخط')}
 
 /* ---------- onboarding / program builder / settings ---------- */
 const CHEV='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>';
@@ -876,10 +919,10 @@ const DOWN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="
 const stepsBar=n=>'<div class="steps">'+[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>';
 const ov=()=>$('#ov');
 function showOV(){ov().hidden=false;document.body.style.overflow='hidden'}
-function closeOV(){ov().hidden=true;$('#pk').hidden=true;ui.ob=null;ui.bd=null;ui.st=null;ui.pk=null;document.body.style.overflow=''}
+function closeOV(){ov().hidden=true;$('#pk').hidden=true;ui.ob=null;ui.bd=null;ui.st=null;ui.pk=null;document.body.style.overflow='';applyTheme();applyProgram();renderData()}
 const draftP=()=>(ui.st||ui.ob||{}).p;
 function profFields(p){
-  return '<label class="fld">الاسم<input data-f="name" value="'+clean(p.name)+'" maxlength="30" autocomplete="given-name" placeholder="وش اسمك؟"></label>'+
+  return '<p class="lbl" style="margin-top:6px">الجنس</p><div class="optg sexg"><button class="opt" data-sex="m" aria-pressed="'+(p.sex==='m')+'">ذكر</button><button class="opt" data-sex="f" aria-pressed="'+(p.sex==='f')+'">أنثى</button></div><label class="fld">الاسم<input data-f="name" value="'+clean(p.name)+'" maxlength="30" autocomplete="given-name" placeholder="وش اسمك؟"></label>'+
   '<div class="g3"><label class="fld">العمر<input data-f="age" inputmode="numeric" value="'+(p.age||'')+'" placeholder="سنة"></label><label class="fld">الطول<input data-f="height" inputmode="numeric" value="'+(p.height||'')+'" placeholder="سم"></label><label class="fld">الوزن<input data-f="weight" inputmode="decimal" value="'+(p.weight||'')+'" placeholder="كجم"></label></div>';
 }
 function goalFields(p){
@@ -888,9 +931,9 @@ function goalFields(p){
 }
 function tplCards(withKeep){
   let h='';
-  if(withKeep&&S.program&&S.program.days.length)h+='<button class="tcard cur" data-tpl="keep"><b>كمّل على جدولك الحالي</b><p><bdi>'+clean(S.program.name)+'</bdi>، '+S.program.days.length+' أيام</p><div class="mini">'+DAYS.map(D=>disc(D.c,null,'#fff',22)).join('')+'</div></button>';
-  TPL.forEach(t=>{h+='<button class="tcard" data-tpl="'+t.k+'"><b>'+t.n+'</b><span class="tag">'+t.lv+'</span><p>'+t.d+'</p><div class="mini">'+t.days.map((d,i)=>disc(PALETTE[i][0],null,'#fff',22)).join('')+'<span class="sub2" style="margin:0 4px">'+t.days.map(d=>WD[d[1]]).join('، ')+'</span></div></button>'});
-  return h+'<button class="tcard" data-tpl="custom"><b>صمم جدولك بنفسك</b><p>تختار أيامك وتمارينك وعدد الجولات والتكرار.</p></button>';
+  if(withKeep&&S.program&&S.program.days.length)h+='<button class="tcard cur" data-tpl="keep"><b>'+g('كمّل','كمّلي')+' على جدولك الحالي</b><p><bdi>'+clean(S.program.name)+'</bdi>، '+S.program.days.length+' أيام</p><div class="mini">'+DAYS.map(D=>disc(D.c,null,'#fff',22)).join('')+'</div></button>';
+  TPL.forEach(t=>{h+='<button class="tcard" data-tpl="'+t.k+'"><b>'+t.n+'</b><span class="tag">'+t.lv+'</span><p>'+t.d+'</p><div class="mini">'+t.days.map((d,i)=>disc(pal()[i][0],null,'#fff',22)).join('')+'<span class="sub2" style="margin:0 4px">'+t.days.map(d=>WD[d[1]]).join('، ')+'</span></div></button>'});
+  return h+'<button class="tcard" data-tpl="custom"><b>'+g('صمم جدولك بنفسك','صممي جدولك بنفسك')+'</b><p>'+g('تختار','تختارين')+' أيامك وتمارينك وعدد الجولات والتكرار.</p></button>';
 }
 function openOB(){
   const L=bodyList();
@@ -899,18 +942,19 @@ function openOB(){
 }
 function renderOB(){
   const o=ui.ob,p=o.p;let h='<div class="ovi">';
-  if(o.step===1)h+='<div class="obhero">'+disc('#d6362f',null,'#fff',84)+'<h2>هلا فيك</h2><p>خلنا نجهز ملفك قبل أول تمرين.</p></div>'+stepsBar(1)+profFields(p)+
-    '<div class="bk" style="margin-top:22px"><label class="btn" for="imp">عندك نسخة احتياطية؟ استرجعها</label><input type="file" id="imp" accept=".json,application/json" hidden></div>';
-  else if(o.step===2)h+='<div class="obhero"><h2>وش تبي توصل له؟</h2><p>عشان نعرض لك أرقامك صح.</p></div>'+stepsBar(2)+goalFields(p);
-  else h+='<div class="obhero"><h2>اختر جدولك</h2><p>جدول جاهز وتعدل عليه، أو صممه من الصفر.</p></div>'+stepsBar(3)+tplCards(true);
+  if(o.step===1)h+='<div class="obhero">'+disc(F()?'#e0457b':'#d6362f',null,'#fff',84)+'<h2>هلا فيك</h2><p>خلنا نجهز ملفك قبل أول تمرين.</p></div>'+stepsBar(1)+profFields(p)+
+    '<div class="bk" style="margin-top:22px"><label class="btn" for="imp">عندك نسخة احتياطية؟ '+g('استرجعها','استرجعيها')+'</label><input type="file" id="imp" accept=".json,application/json" hidden></div>';
+  else if(o.step===2)h+='<div class="obhero"><h2>'+g('وش تبي توصل له؟','وش تبين توصلين له؟')+'</h2><p>عشان نعرض لك أرقامك صح.</p></div>'+stepsBar(2)+goalFields(p);
+  else h+='<div class="obhero"><h2>'+g('اختر جدولك','اختاري جدولك')+'</h2><p>'+g('جدول جاهز وتعدل عليه، أو صممه من الصفر.','جدول جاهز وتعدلين عليه، أو صمميه من الصفر.')+'</p></div>'+stepsBar(3)+tplCards(true);
   h+='</div><div class="obnav"><div>'+(o.step>1?'<button class="btn" data-ob="back">رجوع</button>':'')+(o.step<3?'<button class="save" data-ob="next">التالي</button>':'')+'</div></div>';
   ov().innerHTML=h;ov().scrollTo(0,0);
 }
 function obNext(){
   const o=ui.ob,p=o.p;
   if(o.step===1){
-    p.name=clean(p.name);if(!p.name)return toast('اكتب اسمك أول.');
-    for(const f of [['age',10,90,'العمر'],['height',120,230,'الطول'],['weight',25,300,'الوزن']])if(String(p[f[0]]||'').trim()!==''&&num(p[f[0]],f[1],f[2])==null)return toast(f[3]+' مو منطقي، راجعه.');
+    if(p.sex!=='m'&&p.sex!=='f')return toast('اختر الجنس أول.');
+    p.name=clean(p.name);if(!p.name)return toast(g('اكتب اسمك أول.','اكتبي اسمك أول.'));
+    for(const f of [['age',10,90,'العمر'],['height',120,230,'الطول'],['weight',25,300,'الوزن']])if(String(p[f[0]]||'').trim()!==''&&num(p[f[0]],f[1],f[2])==null)return toast(f[3]+g(' مو منطقي، راجعه.',' مو منطقي، راجعيه.'));
   }
   o.step++;renderOB();
 }
@@ -920,47 +964,47 @@ function renderBuilder(keep){
   const P=ui.bd.p,el=ov(),y=el.scrollTop;P.days.sort((a,b)=>wkOrd(a.wd)-wkOrd(b.wd));
   let h='<div class="ovi"><div class="ovh"><button class="ib" data-bclose="1" aria-label="رجوع">'+CHEV+'</button><h2>جدولك</h2><span></span></div>'+(ui.bd.from==='ob'?stepsBar(3):'')+
    '<label class="fld">اسم الجدول<input data-pn="1" value="'+clean(P.name)+'" maxlength="30"></label>'+
-   '<p class="lbl">أيام التمرين</p><div class="wdays">'+SLOTS.map(js=>'<button data-wdt="'+js+'" aria-pressed="'+!!bdDay(js)+'">'+WD[js].replace(/^ال/,'')+'</button>').join('')+'</div><p class="sub2">'+(P.days.length?P.days.length+' أيام تمرين بالأسبوع، والباقي راحة.':'اضغط على الأيام اللي بتتمرن فيها.')+'</p>';
+   '<p class="lbl">أيام التمرين</p><div class="wdays">'+SLOTS.map(js=>'<button data-wdt="'+js+'" aria-pressed="'+!!bdDay(js)+'">'+WD[js].replace(/^ال/,'')+'</button>').join('')+'</div><p class="sub2">'+(P.days.length?P.days.length+' أيام تمرين بالأسبوع، والباقي راحة.':g('اضغط على الأيام اللي بتتمرن فيها.','اضغطي على الأيام اللي بتتمرنين فيها.'))+'</p>';
   P.days.forEach((d,i)=>{
-    const c=PALETTE[i%PALETTE.length];
+    const c=pal()[i%PALETTE.length];
     h+='<div class="bday" style="--a:'+c[1]+'"><div class="bdh">'+disc(c[0],i+1,numC(c[0]),44)+'<div><small>'+WD[d.wd]+'</small><input data-dn="'+d.wd+'" value="'+clean(d.name)+'" placeholder="اسم اليوم، مثل Push" maxlength="30" aria-label="اسم يوم '+WD[d.wd]+'"></div></div>'+
     (d.ex.length?d.ex.map((x,j)=>{const e=EX[x.id];if(!e)return '';const k=d.wd+'|'+j;
       return '<div class="brow"><div class="bt"><b>'+(j+1)+'. '+e.n+'</b><span class="tag">'+e.q+'</span></div><div class="bctl"><span>جولات</span><input data-xs="'+k+'" inputmode="numeric" value="'+x.sets+'" aria-label="عدد الجولات"><span>'+(e.sec?'ثواني':'تكرار')+'</span><input data-xl="'+k+'" inputmode="numeric" value="'+x.lo+'" aria-label="أقل تكرار"><span>–</span><input data-xh="'+k+'" inputmode="numeric" value="'+x.hi+'" aria-label="أعلى تكرار"><span class="sp"></span><button class="mb" data-mv="'+k+'|-1" aria-label="فوق">'+UP+'</button><button class="mb" data-mv="'+k+'|1" aria-label="تحت">'+DOWN+'</button><button class="mb" data-xr="'+k+'" aria-label="شيل التمرين">'+XI+'</button></div></div>'}).join(''):'<p class="bempty">ما فيه تمارين لهاليوم للحين.</p>')+
-    '<button class="btn add" data-pick="'+d.wd+'">+ أضف تمرين</button></div>';
+    '<button class="btn add" data-pick="'+d.wd+'">+ '+g('أضف تمرين','أضيفي تمرين')+'</button></div>';
   });
-  h+='</div><div class="obnav"><div><button class="save" id="b-save">'+(ui.bd.from==='ob'?'ابدأ':'احفظ الجدول')+'</button></div></div>';
+  h+='</div><div class="obnav"><div><button class="save" id="b-save">'+(ui.bd.from==='ob'?g('ابدأ','ابدئي'):g('احفظ الجدول','احفظي الجدول'))+'</button></div></div>';
   el.innerHTML=h;if(keep)el.scrollTop=y;else el.scrollTo(0,0);
 }
 function toggleWD(js){const P=ui.bd.p,d=bdDay(js);if(d){ui.bd.stash[js]=d;P.days=P.days.filter(x=>x!==d)}else P.days.push(ui.bd.stash[js]||{name:'',wd:js,ex:[]});buzz(8);renderBuilder(true)}
 function saveBuilder(){
   const P=ui.bd.p;P.name=clean(P.name)||'جدولي';
-  if(!P.days.length)return toast('اختر يوم تمرين واحد على الأقل.');
-  const emp=P.days.find(d=>!d.ex.length);if(emp)return toast('يوم '+WD[emp.wd]+' ما فيه تمارين. أضف تمرين أو شيل اليوم.');
+  if(!P.days.length)return toast(g('اختر يوم تمرين واحد على الأقل.','اختاري يوم تمرين واحد على الأقل.'));
+  const emp=P.days.find(d=>!d.ex.length);if(emp)return toast('يوم '+WD[emp.wd]+g(' ما فيه تمارين. أضف تمرين أو شيل اليوم.',' ما فيه تمارين. أضيفي تمرين أو شيلي اليوم.'));
   P.days.forEach((d,i)=>{d.name=clean(d.name)||('اليوم '+(i+1));d.ex.forEach(x=>{const e=EX[x.id];x.sets=Math.min(10,Math.max(1,parseInt(x.sets)||3));x.lo=Math.min(300,Math.max(1,parseInt(x.lo)||e.lo));x.hi=Math.min(300,Math.max(x.lo,parseInt(x.hi)||e.hi))})});
   const first=ui.bd.from==='ob';
-  if(first&&ui.ob){const p=ui.ob.p;S.profile={name:clean(p.name),age:num(p.age,10,90),height:num(p.height,120,230),goal:p.goal||null,level:p.level||null};persist('profile');const w=num(p.weight,25,300);if(w&&!S.body[wkKey()]){S.body[wkKey()]={kg:w,d:today()};persist('body')}}
+  if(first&&ui.ob){const p=ui.ob.p;S.profile={sex:p.sex==='f'?'f':'m',name:clean(p.name),age:num(p.age,10,90),height:num(p.height,120,230),goal:p.goal||null,level:p.level||null};persist('profile');const w=num(p.weight,25,300);if(w&&!S.body[wkKey()]){S.body[wkKey()]={kg:w,d:today()};persist('body')}}
   S.program=clone(P);persist('program');applyProgram();
   const sd=SCHED[new Date().getDay()];ui.day=sd==null?null:sd;
   closeOV();renderHead();setTab('today');renderData();
-  toast(first?'جاهز يا '+S.profile.name+'، بالتوفيق!':'انحفظ جدولك.');
+  toast(first?g('جاهز يا ','جاهزة يا ')+S.profile.name+'، بالتوفيق!':'انحفظ جدولك.');
 }
 function openPicker(wd){ui.pk={wd:wd,q:'',m:''};renderPicker();$('#pk').hidden=false}
 function renderPicker(){
   const d=bdDay(ui.pk.wd);if(!d)return;
   $('#pk').innerHTML='<div class="ovi"><div class="ovh"><button class="ib" data-pkclose="1" aria-label="رجوع">'+CHEV+'</button><h2>أضف لـ '+(clean(d.name)||WD[d.wd])+'</h2><span></span></div>'+
-  '<input id="pk-q" class="search" type="search" placeholder="دوّر على تمرين…" value="'+clean(ui.pk.q)+'" autocomplete="off" aria-label="بحث">'+
+  '<input id="pk-q" class="search" type="search" placeholder="'+g('دوّر','دوّري')+' على تمرين…" value="'+clean(ui.pk.q)+'" autocomplete="off" aria-label="بحث">'+
   '<div class="exchips">'+[['','الكل']].concat(MUS).map(m=>'<button data-pm="'+m[0]+'" aria-pressed="'+(ui.pk.m===m[0])+'">'+m[1]+'</button>').join('')+'</div><div id="pk-list"></div>'+
-  '<div class="newex"><h3>تمرين مو موجود؟</h3><label class="fld">اسم التمرين<input id="nx-n" maxlength="40" placeholder="مثل Cable Lateral Raise"></label><div class="g3"><label class="fld">العضلة<select id="nx-m">'+MUS.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('')+'</select></label><label class="fld">الأداة<select id="nx-q">'+EQ.map(q=>'<option>'+q+'</option>').join('')+'</select></label><label class="fld">التكرار<input id="nx-r" inputmode="numeric" placeholder="8-12"></label></div><label class="chk"><input type="checkbox" id="nx-sec"> يتقاس بالثواني (مثل Plank)</label><button class="btn" style="margin-top:10px;width:100%" id="nx-add">أضف التمرين</button></div></div>';
+  '<div class="newex"><h3>تمرين مو موجود؟</h3><label class="fld">اسم التمرين<input id="nx-n" maxlength="40" placeholder="مثل Cable Lateral Raise"></label><div class="g3"><label class="fld">العضلة<select id="nx-m">'+MUS.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('')+'</select></label><label class="fld">الأداة<select id="nx-q">'+EQ.map(q=>'<option>'+q+'</option>').join('')+'</select></label><label class="fld">التكرار<input id="nx-r" inputmode="numeric" placeholder="8-12"></label></div><label class="chk"><input type="checkbox" id="nx-sec"> يتقاس بالثواني (مثل Plank)</label><button class="btn" style="margin-top:10px;width:100%" id="nx-add">'+g('أضف التمرين','أضيفي التمرين')+'</button></div></div>';
   renderPkList();
 }
 function renderPkList(){
   const d=bdDay(ui.pk.wd),q=ui.pk.q.trim().toLowerCase();
   const ids=Object.keys(EX).filter(id=>(!ui.pk.m||EX[id].m===ui.pk.m)&&(!q||EX[id].n.toLowerCase().includes(q)||EX[id].q.includes(q)||MUSN[EX[id].m].includes(q)));
   $('#pk-list').innerHTML=ids.length?ids.map(id=>{const e=EX[id],base=CAT[id]||S.custom[id]||e,on=d.ex.some(x=>x.id===id);
-    return '<button class="pkr'+(on?' on':'')+'" data-pa="'+id+'" aria-pressed="'+on+'"><span><b>'+e.n+'</b><span class="s">'+MUSN[e.m]+'، '+e.q+'، <bdi dir="ltr">'+base.lo+'–'+base.hi+'</bdi>'+(e.sec?' ثانية':'')+'</span></span><span class="ck">'+(on?CHECK:'+')+'</span></button>'}).join(''):'<p class="bempty">ما لقيت تمرين بهالاسم. أضفه من تحت.</p>';
+    return '<button class="pkr'+(on?' on':'')+'" data-pa="'+id+'" aria-pressed="'+on+'"><span><b>'+e.n+'</b><span class="s">'+MUSN[e.m]+'، '+e.q+'، <bdi dir="ltr">'+base.lo+'–'+base.hi+'</bdi>'+(e.sec?' ثانية':'')+'</span></span><span class="ck">'+(on?CHECK:'+')+'</span></button>'}).join(''):'<p class="bempty">ما لقيت تمرين بهالاسم. '+g('أضفه','أضيفيه')+' من تحت.</p>';
 }
 function addCustom(){
-  const n=clean($('#nx-n').value);if(!n)return toast('اكتب اسم التمرين.');
+  const n=clean($('#nx-n').value);if(!n)return toast(g('اكتب اسم التمرين.','اكتبي اسم التمرين.'));
   const r=String($('#nx-r').value).match(/\d+/g)||[],sec=$('#nx-sec').checked;
   const lo=Math.max(1,+r[0]||(sec?30:8)),hi=Math.max(lo,+r[1]||(sec?45:12));
   const q=$('#nx-q').value,m=$('#nx-m').value,id='c'+Date.now().toString(36);
@@ -973,15 +1017,16 @@ function openSettings(){ui.st={p:Object.assign({},S.profile||{})};const L=bodyLi
 function renderSettings(){
   const p=ui.st.p;
   ov().innerHTML='<div class="ovi"><div class="ovh"><button class="ib" data-stclose="1" aria-label="رجوع">'+CHEV+'</button><h2>الإعدادات</h2><span></span></div>'+
-  '<div class="card2"><h3>ملفك</h3>'+profFields(p)+goalFields(p)+'<button class="btn" style="margin-top:14px;width:100%" id="st-save">احفظ ملفك</button></div>'+
+  '<div class="card2"><h3>ملفك</h3>'+profFields(p)+goalFields(p)+'<button class="btn" style="margin-top:14px;width:100%" id="st-save">'+g('احفظ ملفك','احفظي ملفك')+'</button></div>'+
   '<div class="card2"><h3>جدولك</h3>'+(S.program?'<div class="kv"><span>الجدول</span><b><bdi>'+clean(S.program.name)+'</bdi></b></div>'+DAYS.map(D=>'<div class="kv"><span>'+WD[D.wd]+'</span><b><bdi>'+D.name+'</bdi>، '+D.ex.length+' تمارين</b></div>').join(''):'')+
-  '<button class="btn" style="margin-top:14px;width:100%" id="st-edit">عدّل جدولك</button><button class="btn" style="margin-top:8px;width:100%" id="st-tpl">بدّله بجدول جاهز</button><div id="st-tpls"></div><p class="sub2">سجلك القديم يبقى زي ما هو لو غيرت الجدول.</p></div>'+
-  '<div class="card2"><h3>النسخة الاحتياطية</h3><p class="sub2">كل بياناتك محفوظة على هذا الجوال بس. نزّل نسخة كل فترة، وترجعها لو غيرت جوالك أو انمسحت بيانات المتصفح.</p><div class="bk"><button class="btn" id="dl">نزّل نسخة</button><button class="btn" id="export">انسخ النص</button><label class="btn" for="imp">استرجع من ملف</label><input type="file" id="imp" accept=".json,application/json" hidden></div></div></div>';
+  '<button class="btn" style="margin-top:14px;width:100%" id="st-edit">'+g('عدّل جدولك','عدّلي جدولك')+'</button><button class="btn" style="margin-top:8px;width:100%" id="st-tpl">'+g('بدّله بجدول جاهز','بدّليه بجدول جاهز')+'</button><div id="st-tpls"></div><p class="sub2">سجلك القديم يبقى زي ما هو لو '+g('غيرت','غيرتي')+' الجدول.</p></div>'+
+  '<div class="card2"><h3>النسخة الاحتياطية</h3><p class="sub2">كل بياناتك محفوظة على هذا الجوال بس. '+g('نزّل نسخة كل فترة، وترجعها لو غيرت','نزّلي نسخة كل فترة، وترجعينها لو غيرتي')+' جوالك أو انمسحت بيانات المتصفح.</p><div class="bk"><button class="btn" id="dl">'+g('نزّل نسخة','نزّلي نسخة')+'</button><button class="btn" id="export">'+g('انسخ النص','انسخي النص')+'</button><label class="btn" for="imp">'+g('استرجع من ملف','استرجعي من ملف')+'</label><input type="file" id="imp" accept=".json,application/json" hidden></div></div></div>';
 }
 function saveProfile(){
-  const p=ui.st.p,name=clean(p.name);if(!name)return toast('اكتب اسمك.');
+  const p=ui.st.p,name=clean(p.name);if(!name)return toast(g('اكتب اسمك.','اكتبي اسمك.'));
   for(const f of [['age',10,90,'العمر'],['height',120,230,'الطول'],['weight',25,300,'الوزن']])if(String(p[f[0]]||'').trim()!==''&&num(p[f[0]],f[1],f[2])==null)return toast(f[3]+' مو منطقي، راجعه.');
-  S.profile={name:name,age:num(p.age,10,90),height:num(p.height,120,230),goal:p.goal||null,level:p.level||null};persist('profile');
+  const sxChanged=(S.profile&&S.profile.sex)!==(p.sex==='f'?'f':'m');
+  S.profile={sex:p.sex==='f'?'f':'m',name:name,age:num(p.age,10,90),height:num(p.height,120,230),goal:p.goal||null,level:p.level||null};persist('profile');if(sxChanged){applyProgram();applyTheme();renderSettings()}
   const w=num(p.weight,25,300),tw=S.body[wkKey()];if(w&&(!tw||tw.kg!==w)){S.body[wkKey()]={kg:w,d:today()};persist('body')}
   renderHead();renderData();toast('انحفظ ملفك.');
 }
@@ -1004,7 +1049,7 @@ function importText(txt){
 }
 
 /* ---------- render ---------- */
-function renderHead(){const d=new Date();$('#h-date').textContent=WD[d.getDay()]+' '+fmtD.format(d);$('#h-title').textContent=S.profile&&S.profile.name?'هلا '+S.profile.name:'سجل التمرين'}
+function renderHead(){applyTheme();const d=new Date();$('#h-date').textContent=WD[d.getDay()]+' '+fmtD.format(d);$('#h-title').textContent=S.profile&&S.profile.name?'هلا '+S.profile.name:'سجل التمرين';$('#w-undo').textContent=g('شيل آخر قرص','شيلي آخر قرص');$('#w-clr').textContent=g('صفّر','صفّري')}
 function renderData(){renderWeek();renderBWCard();renderDay();if(ui.tab==='log')renderLog();if(ui.tab==='stats')renderStats();if(ui.ex&&!$('#sheet').hidden)renderSheet(false)}
 function setTab(t){
   ui.tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.tab===t)&&b.setAttribute('aria-current','page'));
@@ -1016,6 +1061,7 @@ function setTab(t){
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button,[data-i]');if(!b)return;const ds=b.dataset;
   if(ds.ob){if(ds.ob==='next')obNext();else{ui.ob.step--;renderOB()}return}
+  if(ds.sex){const p=draftP();if(!p)return;p.sex=ds.sex;applyTheme();if(ui.ob)renderOB();else if(ui.st)renderSettings();return}
   if(ds.goal||ds.lvl){const p=draftP();if(!p)return;if(ds.goal)p.goal=ds.goal;else p.level=ds.lvl;b.parentElement.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
   if(ds.tpl){const t=ds.tpl,T=TPL.find(x=>x.k===t);const draft=t==='keep'?clone(S.program):t==='custom'?{name:'جدولي',days:[]}:fromTpl(T);openBuilder(draft,ui.ob?'ob':'set');return}
   if(ds.wdt!=null){toggleWD(+ds.wdt);return}
@@ -1062,8 +1108,8 @@ document.addEventListener('click',ev=>{
     case 'r-sub':rest.end-=15000;if(rest.iv)tick();return;
     case 'r-add':rest.end+=15000;rest.dur=Math.max(rest.dur,(rest.end-Date.now())/1000);if(rest.iv)tick();return;
     case 'r-skip':clearInterval(rest.iv);rest.iv=null;$('#rest').hidden=true;return;
-    case 'dl':{const txt=payload();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='gym-log-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('نزّلت النسخة. خلها في ملفاتك.');return}
-    case 'export':{const txt=payload();navigator.clipboard.writeText(txt).then(()=>toast('انسخ سجلك. الصقه في ملاحظة أو ملف عندك.'),()=>toast('ما قدرت أنسخ هنا.'));return}
+    case 'dl':{const txt=payload();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='gym-log-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast(g('نزّلت النسخة. خلها في ملفاتك.','نزّلت النسخة. خليها في ملفاتك.'));return}
+    case 'export':{const txt=payload();navigator.clipboard.writeText(txt).then(()=>toast(g('نسخت سجلك. الصقه في ملاحظة أو ملف عندك.','نسخت سجلك. الصقيه في ملاحظة أو ملف عندك.')),()=>toast('ما قدرت أنسخ هنا.'));return}
   }
 });
 function commitW(){const i=$('#wt-in');if(i.hidden)return;const v=parseFloat(String(i.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.'));if(!isNaN(v)&&v>=0&&v<1000)ui.plates=decompose(v);i.hidden=true;$('#wt-btn').hidden=false;drawBar(false);renderWeight();renderSheet(false)}
