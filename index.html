@@ -139,6 +139,90 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .fx-rest.over{background:var(--a);color:var(--at)}
 @media (prefers-reduced-motion:reduce){#splash{display:none}}
 </style>
+<style>
+.inbh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.btn.inb-up{min-height:44px;padding:0 14px;font-size:15px;background:var(--a);color:var(--at);border-color:var(--a);cursor:pointer;flex:none}
+.inbe{margin-top:14px;padding:18px;border-radius:12px;border:1px dashed #4a4e54;text-align:center;color:var(--ink2)}
+.inbe .btn{margin-top:12px;min-height:44px;font-size:14px}
+.inbtop{display:flex;align-items:center;gap:14px;margin-top:14px}
+.inbtop .ring{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);flex:none}
+.inbtop .k{font-size:13px;color:var(--muted)}
+.inbtop b{display:block;font:700 22px/1.2 Changa,sans-serif}
+.itiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.itile{position:relative;padding:10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.itile span{display:block;font-size:12px;color:var(--muted);line-height:1.25;min-height:30px}
+.itile b{display:block;font:600 24px/1.1 var(--num)}
+.itile b small{font:500 12px 'IBM Plex Sans Arabic';color:var(--muted);margin-inline-start:3px}
+.itile em{display:inline-block;margin-inline-end:6px;font-style:normal;font:600 13px var(--num);color:var(--ink2);margin-top:2px}
+.itile em.g,.spk em.g{color:#6fcf97}.itile em.b,.spk em.b{color:#f2994a}
+.itile .st{display:inline-block;margin-top:4px;font-style:normal;font-size:10px;font-weight:700;border-radius:6px;padding:0 5px;line-height:17px}
+.st.ok{background:rgba(111,207,151,.16);color:#6fcf97}.st.hi{background:rgba(242,153,74,.18);color:#f2994a}.st.lo{background:rgba(143,184,255,.16);color:#8fb8ff}
+.comp{margin-top:14px}
+.cbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#2c3034}
+.cbar i,.cleg i{display:block}
+.cbm{background:var(--a)}.cbf{background:#f2b84b}.cbo{background:#5a5f66}
+.cleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--ink2)}
+.cleg span{display:flex;align-items:center;gap:6px}.cleg i{width:10px;height:10px;border-radius:3px}
+.segh{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.inb h4{font:700 16px Changa,sans-serif}
+.ih{margin-top:18px}
+.seg2{display:flex;border:1px solid #42464c;border-radius:10px;overflow:hidden}
+.seg2 button{min-height:36px;padding:0 14px;font:600 14px Changa;color:var(--ink2)}
+.seg2 button[aria-pressed=true]{background:#f2f2ef;color:#141414}
+.segfig{display:block;width:100%;max-width:320px;margin:8px auto 0}
+.segfig .sgk{font:600 15px var(--num);fill:var(--ink)}
+.segfig .sgp{font:500 12px var(--num);fill:var(--muted)}
+.segfig text[fill]{fill:#141414}
+.segfig .sgs{font:500 12px 'IBM Plex Sans Arabic';fill:var(--muted)}
+.sleg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
+.sleg span{display:flex;align-items:center;gap:5px}.sleg i{width:10px;height:10px;border-radius:50%}
+.insl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.insl li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:14.5px;line-height:1.55}
+.insl li svg{margin-top:3px}
+.insl li.warn{border-color:rgba(242,184,75,.35)}
+.disc{font-size:12px;color:var(--muted);margin-top:8px}
+.spks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.spk{padding:10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);color:var(--a)}
+.spk span{display:block;font-size:12px;color:var(--muted)}
+.spk b{display:inline-block;font:600 22px/1.1 var(--num);color:var(--ink)}
+.spk b small{font:500 11px 'IBM Plex Sans Arabic';color:var(--muted);margin-inline-start:3px}
+.spk em{font-style:normal;font:600 13px var(--num);color:var(--ink2);margin-inline-start:8px}
+.spk svg{display:block;width:100%;height:46px;margin-top:4px}
+.inbl{display:grid;gap:6px;margin-top:10px}
+.inbl button{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:start;min-height:56px}
+.inbl b{display:block;font:600 16px Changa}
+.inbl small{font:500 13px var(--num);color:var(--muted)}
+.inbl .sc{font:600 20px var(--num);color:var(--ink2)}
+.inbl svg{color:var(--muted)}
+[dir=rtl] .inbl svg{transform:scaleX(-1)}
+.inbread{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:60px 10px}
+.inbread .spin{animation:spin 1.4s linear infinite;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.inbread h3{font:700 22px Changa}
+.pbar{width:80%;max-width:300px;height:8px;border-radius:4px;background:#2c3034;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--a);transition:width .2s}
+.inbmsg{margin-top:12px;padding:12px 14px;border-radius:12px;background:#1f2a24;border:1px solid #2f4136;color:#dfe8e1;font-size:15px}
+.inbmsg.w{background:#2e2717;border-color:#5a4a22;color:#f3e6c4}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) auto 92px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #2e3135}
+.irow:first-of-type{border-top:0}
+.irow .il{font-size:14px;color:var(--ink2);line-height:1.3}
+.irow .il small{color:var(--muted)}
+.irow img{height:30px;max-width:96px;border-radius:5px;background:#fff;object-fit:contain}
+.irow input{min-height:44px;width:100%;border-radius:10px;border:1px solid #42464c;background:#16181a;color:var(--ink);font:600 18px var(--num);text-align:center;padding:0 6px}
+.irow.bad input{border-color:#f2994a;box-shadow:0 0 0 2px rgba(242,153,74,.25)}
+.irow.bad .il{color:#f2b84b}
+.inbimg{margin-top:12px;border-radius:12px;overflow:hidden;background:#fff}
+.inbimg img{display:block;width:100%}
+.inbimg .sub2{padding:14px;color:#555}
+.ctab{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px 12px;align-items:baseline;margin-top:10px;font-size:14px}
+.ctab>span:nth-child(-n+4){font-size:12px;color:var(--muted)}
+.ctab .cl{color:var(--ink2)}.ctab .cl small{color:var(--muted)}
+.ctab b{font:600 16px var(--num);text-align:end}
+.ctab>span:not(.cl){text-align:end;font-family:var(--num);color:var(--muted)}
+.ctab em{font-style:normal;font:600 14px var(--num);color:var(--ink2);text-align:end;min-width:40px}
+.ctab.one{grid-template-columns:minmax(0,1fr) auto}
+.btn.danger{color:#ff8a80;border-color:#5a2f2c}
+</style>
 <div id="app">
   <header class="top">
     <div><h1 id="h-title">سجل التمرين</h1><p id="h-date"></p></div>
@@ -299,6 +383,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div id="pk" class="ov pk" hidden></div>
 <div id="toast-host"></div>
 <div id="pr" class="pr" hidden></div>
+<input type="file" id="inb-file" accept="image/*,application/pdf" hidden>
 <div id="fx" class="fx" hidden><div class="fx-top"><button id="fx-close" class="ib" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button><div><b id="fx-name"></b><span id="fx-set"></span></div></div><div class="fx-body"><div class="fx-big"><button id="fx-wm" aria-label="نقّص الوزن">−</button><div><b id="fx-wv" dir="ltr"></b><span>كجم</span></div><button id="fx-wp" aria-label="زِد الوزن">+</button></div><svg id="fbar" aria-hidden="true"></svg><div class="fx-big r"><button id="fx-rm" aria-label="أقل">−</button><div><b id="fx-rv"></b><span id="fx-ru">تكرار</span></div><button id="fx-rp" aria-label="أكثر">+</button></div></div><button id="fx-go" class="fx-go"></button><div id="fx-rest" class="fx-rest" hidden><div><b id="fx-rt" dir="ltr"></b><span id="fx-rl">راحة</span></div><button id="fx-skip">تخطي</button></div></div>
 
 <style>
@@ -710,7 +795,7 @@ const CHECK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke=
 const XI='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 /* ---------- state ---------- */
-let S={sessions:{},settings:{rest:90},profile:null,program:null,custom:{},body:{}};
+let S={sessions:{},settings:{rest:90},profile:null,program:null,custom:{},body:{},inbody:{}};
 let ui={tab:'today',day:null,ex:null,plates:[],reps:10,statEx:null,lm:'month',la:null,ls:null,cr:'all',ob:null,bd:null,pk:null,st:null};
 let ready=false,backend=null;
 const pend={},chain={};
@@ -743,12 +828,13 @@ function decompose(w){const out=[];let r=Math.round(w*100)/100;for(const d of DE
 const curW=()=>Math.round(sum(ui.plates)*100)/100;
 
 /* ---------- persistence ---------- */
-const META=['settings','profile','program','custom','body'];
+const META=['settings','profile','program','custom','body','inbody'];
 function cleanState(){
   if(S.profile){S.profile.sex=S.profile.sex==='f'?'f':S.profile.sex==='m'?'m':null;S.profile.name=clean(S.profile.name);['age','height'].forEach(k=>{S.profile[k]=+S.profile[k]||null});if(!GOALS.includes(S.profile.goal))S.profile.goal=null;if(!LVLS.includes(S.profile.level))S.profile.level=null}
   const c={};for(const id in (S.custom||{})){const x=S.custom[id];if(!/^c[a-z0-9]+$/.test(id)||!x)continue;c[id]={n:clean(x.n)||'تمرين',q:EQ.includes(x.q)?x.q:'جهاز',m:MUSN[x.m]?x.m:'chest',lo:+x.lo||8,hi:+x.hi||12,bw:x.bw?1:0,sec:x.sec?1:0}}S.custom=c;
   if(S.program){S.program.name=clean(S.program.name)||'جدولي';S.program.days=(S.program.days||[]).filter(d=>d&&d.wd>=0&&d.wd<=6).map(d=>({name:clean(d.name),wd:+d.wd,ex:(d.ex||[]).filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,sets:+x.sets||3,lo:+x.lo||0,hi:+x.hi||0}))}))}
   const b={};for(const k in (S.body||{})){const x=S.body[k];if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&x&&+x.kg>0)b[k]={kg:+x.kg,d:/^\d{4}-\d{2}-\d{2}$/.test(x.d)?x.d:k}}S.body=b;
+  const ib={};for(const k in (S.inbody||{})){const r=S.inbody[k];if(!/^i[a-z0-9]+$/.test(k)||!r||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!r.v||typeof r.v!=='object')continue;const v={};for(const f in r.v){if((INBF[f]||f==='h')&&typeof r.v[f]==='number'&&isFinite(r.v[f]))v[f]=r.v[f]}ib[k]={id:k,date:r.date,t:+r.t||0,v:v,img:!!r.img}}S.inbody=ib;
   for(const k in S.sessions){const q=S.sessions[k];if(q&&q.dn)q.dn=clean(q.dn);if(q&&q.dc&&!/^#[0-9a-f]{6}$/i.test(q.dc))delete q.dc}
 }
 function persist(id){
@@ -757,7 +843,7 @@ function persist(id){
   chain[id]=(chain[id]||Promise.resolve()).then(run).catch(e=>{toast(e&&e.code==='quota_exceeded'?'السجل امتلأ، ما انحفظ آخر تعديل.':g('ما انحفظ آخر تعديل. تأكد من النت وجرّب مرة ثانية.','ما انحفظ آخر تعديل. تأكدي من النت وجرّبي مرة ثانية.'))}).finally(()=>{pend[id]--});
 }
 function useLocal(note){
-  try{const x=JSON.parse(localStorage.getItem('gymlog.v1')||'null');if(x&&x.sessions)S={sessions:x.sessions,settings:Object.assign({rest:90},x.settings),profile:x.profile||null,program:x.program||null,custom:x.custom||{},body:x.body||{}}}catch(e){}
+  try{const x=JSON.parse(localStorage.getItem('gymlog.v1')||'null');if(x&&x.sessions)S={sessions:x.sessions,settings:Object.assign({rest:90},x.settings),profile:x.profile||null,program:x.program||null,custom:x.custom||{},body:x.body||{},inbody:x.inbody||{}}}catch(e){}
   if(!S.program&&Object.keys(S.sessions).length)S.program=fromTpl(TPL[0]);
   cleanState();applyProgram();const sd=SCHED[new Date().getDay()];ui.day=sd==null?null:sd;
   const w=()=>{try{localStorage.setItem('gymlog.v1',JSON.stringify(S))}catch(e){}return Promise.resolve()};
@@ -1047,7 +1133,7 @@ const DOWN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="
 const stepsBar=n=>'<div class="steps">'+[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>';
 const ov=()=>$('#ov');
 function showOV(){ov().hidden=false;document.body.style.overflow='hidden'}
-function closeOV(){ov().hidden=true;$('#pk').hidden=true;ui.ob=null;ui.bd=null;ui.st=null;ui.pk=null;document.body.style.overflow='';applyTheme();applyProgram();renderData()}
+function closeOV(){ui.inb=null;ov().hidden=true;$('#pk').hidden=true;ui.ob=null;ui.bd=null;ui.st=null;ui.pk=null;document.body.style.overflow='';applyTheme();applyProgram();renderData()}
 const draftP=()=>(ui.st||ui.ob||{}).p;
 function profFields(p){
   return '<p class="lbl" style="margin-top:6px">الجنس</p><div class="optg sexg"><button class="opt" data-sex="m" aria-pressed="'+(p.sex==='m')+'">ذكر</button><button class="opt" data-sex="f" aria-pressed="'+(p.sex==='f')+'">أنثى</button></div><label class="fld">الاسم<input data-f="name" value="'+clean(p.name)+'" maxlength="30" autocomplete="given-name" placeholder="وش اسمك؟"></label>'+
@@ -1158,7 +1244,7 @@ function saveProfile(){
   const w=num(p.weight,25,300),tw=S.body[wkKey()];if(w&&(!tw||tw.kg!==w)){S.body[wkKey()]={kg:w,d:today()};persist('body')}
   renderHead();renderData();toast('انحفظ ملفك.');
 }
-const payload=()=>JSON.stringify({app:'gymlog',v:2,exported:new Date().toISOString(),sessions:S.sessions,settings:S.settings,profile:S.profile,program:S.program,custom:S.custom,body:S.body});
+const payload=imgs=>JSON.stringify({app:'gymlog',v:2,exported:new Date().toISOString(),sessions:S.sessions,settings:S.settings,profile:S.profile,program:S.program,custom:S.custom,body:S.body,inbody:S.inbody,inbImgs:imgs||undefined});
 function importText(txt){
   let x;try{x=JSON.parse(txt)}catch(err){return toast('الملف هذا مو نسخة من السجل.')}
   let ss=x&&x.sessions;if(Array.isArray(ss)){const o={};ss.forEach(q=>{if(q&&q.date)o[sid(q.date)]=q});ss=o}
@@ -1168,6 +1254,8 @@ function importText(txt){
   if(x.profile&&typeof x.profile==='object')S.profile=x.profile;
   if(x.custom&&typeof x.custom==='object')S.custom=Object.assign({},S.custom,x.custom);
   if(x.body&&typeof x.body==='object')S.body=Object.assign({},S.body,x.body);
+  if(x.inbody&&typeof x.inbody==='object')S.inbody=Object.assign({},S.inbody,x.inbody);
+  if(x.inbImgs&&typeof x.inbImgs==='object')inbRestoreImages(x.inbImgs).then(()=>{if(ui.tab==='stats')renderStats()});
   if(x.program&&typeof x.program==='object')S.program=x.program;else if(!S.program&&n)S.program=fromTpl(TPL[0]);
   cleanState();applyProgram();META.forEach(persist);
   const sd=SCHED[new Date().getDay()];ui.day=sd==null?null:sd;
@@ -1178,6 +1266,7 @@ function importText(txt){
 
 /* ---------- English ---------- */
 const ENW={
+"تحليل تركيب جسمك من تقاريرك":"Body composition from your reports","أرفق تقرير":"Add report","أرفقي تقرير":"Add report","أو دخّل الأرقام بنفسك":"Or enter the numbers yourself","أو دخّلي الأرقام بنفسك":"Or enter the numbers yourself","آخر تقرير":"Latest report","مقارنة بتقرير":"Compared with","أول تقرير لك":"Your first report","العضل الهيكلي":"Skeletal muscle","كتلة العضل الهيكلي":"Skeletal muscle mass","كتلة الدهون":"Fat mass","نسبة الدهون":"Body fat","الدهون الحشوية":"Visceral fat","الخصر للورك":"Waist-hip","مرتفع":"High","منخفض":"Low","طبيعي":"Normal","عظام وماء وأعضاء":"Bone, water and organs","كل جزء من جسمك":"By body segment","العضل":"Muscle","الدهون":"Fat","عضل":"Muscle","دهون":"Fat","التحليل":"Analysis","تقاريرك":"Your reports","تحليل استرشادي مبني على أرقام التقرير، ومو بديل عن مختص":"Guidance based on the report numbers, not a substitute for a professional","أرفق تقرير ثاني بعد كم أسبوع وتطلع لك رسوم التطور والمقارنة":"Add another report in a few weeks to see progress charts and comparisons","أرفقي تقرير ثاني بعد كم أسبوع وتطلع لك رسوم التطور والمقارنة":"Add another report in a few weeks to see progress charts and comparisons","يسار":"Left","يمين":"Right","أقرأ التقرير":"Reading the report","أول مرة تاخذ ثواني زيادة عشان تتحمّل أداة القراءة":"The first time takes a few extra seconds to load the reader","تاريخ التقرير":"Report date","الأساسيات":"Basics","مكونات الجسم":"Body composition","التحكم والمؤشرات":"Control and indicators","العضل لكل جزء":"Muscle by segment","الدهون لكل جزء":"Fat by segment","الدرجة":"Score","الماء بالجسم":"Total body water","البروتين":"Protein","المعادن":"Minerals","الوزن المستهدف":"Target weight","التحكم في الوزن":"Weight control","التحكم في الدهون":"Fat control","التحكم في العضل":"Muscle control","نسبة الخصر للورك":"Waist-hip ratio","مستوى الدهون الحشوية":"Visceral fat level","زاوية الطور":"Phase angle","مؤشر العضل":"Muscle index","يد يسار":"left arm","يد يمين":"right arm","الجذع":"trunk","رجل يسار":"left leg","رجل يمين":"right leg","لتر":"L","احفظ التقرير":"Save report","احفظي التقرير":"Save report","انحفظ التقرير":"Report saved","انحذف التقرير":"Report deleted","اكتب الوزن على الأقل":"Enter at least the weight","اكتبي الوزن على الأقل":"Enter at least the weight","قارن مع":"Compare with","هذا":"This","الفرق":"Change","عدّل الأرقام":"Edit numbers","عدّلي الأرقام":"Edit numbers","احذف التقرير":"Delete report","احذفي التقرير":"Delete report","متأكد؟ اضغط مرة ثانية":"Sure? Tap again","متأكدة؟ اضغطي مرة ثانية":"Sure? Tap again","أحمّل صورة التقرير":"Loading the report image","صورة التقرير مو موجودة على هذا الجوال":"The report image isn’t on this phone","صورة التقرير":"Report image","عدّل أي رقم واحفظ":"Edit any number and save","دخّل الأرقام من تقريرك. اللي ما تعرفه خله فاضي":"Enter the numbers from your report. Leave unknown ones empty","دخّلي الأرقام من تقريرك. اللي ما تعرفينه خليه فاضي":"Enter the numbers from your report. Leave unknown ones empty","ما قدرت أقرأ التقرير تلقائي. دخّل الأرقام بنفسك، وصورة التقرير بتنحفظ معها":"Couldn’t read the report automatically. Enter the numbers yourself; the report image is saved with them","ما قدرت أقرأ التقرير تلقائي. دخّلي الأرقام بنفسك، وصورة التقرير بتنحفظ معها":"Couldn’t read the report automatically. Enter the numbers yourself; the report image is saved with them",
 'صوت الأقراص والاهتزاز':'Plate sounds and haptics','شاشة الترحيب':'Welcome screen','شكل الأقراص':'Plate style','ألوان الثيم':'Theme colors','وضع التركيز':'Focus mode','زِد الوزن':'More weight','نقّص الوزن':'Less weight','أولمبي':'Olympic','كلاسيك':'Classic','الشكل':'Look',
 'العضلة تكبر وأنتِ ترتاحين، مو وأنتِ تتمرنين. نامي زين وكلي بروتين':'Muscle grows while you rest, not while you train. Sleep well and eat protein',
 'العضلة تكبر وأنت ترتاح، مو وأنت تتمرن. نام زين وكل بروتين':'Muscle grows while you rest, not while you train. Sleep well and eat protein',
@@ -1796,7 +1885,7 @@ function renderStats(){
   const goodN=Math.max(1,DAYS.length-1);
   let streak=0;for(let i=weeks.length-1;i>=0;i--){if(weeks[i].list.length>=goodN)streak++;else if(i===weeks.length-1)continue;else break}
   let h='<div class="vh"><h2>الأرقام</h2><button class="btn storyb" id="story">صورة الشهر</button></div>';
-  h+='<div class="snav">'+[['s-mus','العضلات'],['s-year','السنة'],['s-prog','التطور'],['s-badges','الإنجازات'],['s-body','الوزن']].map(o=>'<button data-jump="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
+  h+='<div class="snav">'+[['s-inb','InBody'],['s-mus','العضلات'],['s-year','السنة'],['s-prog','التطور'],['s-badges','الإنجازات'],['s-body','الوزن']].map(o=>'<button data-jump="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
   h+='<div class="tiles"><div class="tile"><b class="d" dir="ltr">'+thisWeek.length+'/'+DAYS.length+'</b><span>جلسات هذا الأسبوع</span></div><div class="tile"><b class="d">'+streak+'</b><span>أسابيع ملتزمة ورا بعض</span></div><div class="tile"><b class="d">'+prCount()+'</b><span>'+g('رقم قياسي كسرته','رقم قياسي كسرتيه')+'</span></div></div>';
   h+=musclePanel();
   h+=yearPanel();
@@ -1809,6 +1898,7 @@ function renderStats(){
     h+='<div class="panel"><h3>جدار الأرقام القياسية</h3><p class="sub">أعلى وزن رفعته في كل تمرين</p><div class="walls">'+logged.map(id=>{const b=best(id);const di=DAYS.findIndex(D=>D.ex.includes(id));return '<div class="pw">'+disc(di>=0?DAYS[di].c:'#7a7f86',null,'#fff',76)+'<b>'+EX[id].n+'</b><span dir="ltr">'+setTxt(id,b)+'</span></div>'}).join('')+'</div></div>';
   }else h+='<div class="empty" style="margin-top:14px" id="s-prog">'+g('سجّل','سجّلي')+' أول جولة وتطلع هنا رسوم تطورك وأرقامك القياسية.</div>';
   h+=badgesPanel();
+  h+=inbPanel();
   h+=bodyPanel().replace('<div class="panel">','<div class="panel" id="s-body">');
   el.innerHTML=h;drawChart();drawBW();
   const ys=$('#yscroll');if(ys)ys.scrollLeft=ys.scrollWidth;
@@ -1963,6 +2053,257 @@ function fxRest(){
 }
 function fxW(k){const e=EX[ui.ex],st=e.q==='دمبل'?1:2.5;ui.plates=decompose(Math.max(0,Math.round((curW()+k*st)*100)/100));buzz(10);renderFocus();renderWeight()}
 
+/* ---------- InBody ---------- */
+const VEN=window.GYM_VENDOR||'vendor/';
+const absU=p=>new URL(p,location.href).href;
+const INB_REF=[73.5,1255.5,0,907];
+const INB_BOX={"date":[415,100,560,123],"height":[185,100,245,123],"age":[285,100,320,123],"tbw":[400,186,458,208],"protein":[400,215,458,237],"mineral":[400,244,458,266],"bfm":[400,273,458,296],"weight":[400,302,458,325],"smm":[295,466,345,488],"bmi":[312,626,372,648],"pbf":[333,662,378,684],"score":[680,196,725,232],"phase":[726,298,754,320],"target":[712,402,752,424],"wctl":[708,423,752,443],"fctl":[708,443,752,463],"mctl":[708,461,752,481],"whr":[615,518,665,541],"vfl":[660,581,685,604],"smi":[720,904,752,926],"m_la":[52,777,128,794],"mp_la":[52,800,128,816],"m_ra":[165,777,245,794],"mp_ra":[165,800,245,816],"m_tr":[118,845,192,862],"mp_tr":[118,868,192,884],"m_ll":[52,913,128,931],"mp_ll":[52,936,128,952],"m_rl":[165,913,245,931],"mp_rl":[165,936,245,952],"f_la":[340,777,418,794],"fp_la":[340,800,418,816],"f_ra":[450,777,528,794],"fp_ra":[450,800,528,816],"f_tr":[395,845,472,862],"fp_tr":[395,868,472,884],"f_ll":[340,913,418,931],"fp_ll":[340,936,418,952],"f_rl":[450,913,528,931],"fp_rl":[450,936,528,952]};
+const SEGS=[['la','يد يسار'],['ra','يد يمين'],['tr','الجذع'],['ll','رجل يسار'],['rl','رجل يمين']];
+/* key, label, unit, decimals, min, max */
+const INB_F=[
+ ['weight','الوزن','كجم',1,25,250],['smm','كتلة العضل الهيكلي','كجم',1,8,80],['bfm','كتلة الدهون','كجم',1,1,120],['pbf','نسبة الدهون','%',1,2,70],['bmi','مؤشر كتلة الجسم','',1,12,60],['score','الدرجة','',0,20,100],
+ ['tbw','الماء بالجسم','لتر',1,10,90],['protein','البروتين','كجم',1,2,30],['mineral','المعادن','كجم',2,.8,9],
+ ['target','الوزن المستهدف','كجم',1,25,200],['wctl','التحكم في الوزن','كجم',1,-80,80],['fctl','التحكم في الدهون','كجم',1,-80,80],['mctl','التحكم في العضل','كجم',1,-30,30],
+ ['whr','نسبة الخصر للورك','',2,.55,1.6],['vfl','مستوى الدهون الحشوية','',0,1,25],['phase','زاوية الطور','°',1,2,15],['smi','مؤشر العضل','SMI',1,2,16]
+].concat(SEGS.flatMap(s=>[['m_'+s[0],'عضل '+s[1],'كجم',s[0]==='tr'?1:2,.3,70],['mp_'+s[0],'عضل '+s[1],'%',1,30,300]])).concat(SEGS.flatMap(s=>[['f_'+s[0],'دهون '+s[1],'كجم',1,.05,70],['fp_'+s[0],'دهون '+s[1],'%',1,20,900]]));
+const INBF=Object.fromEntries(INB_F.map(f=>[f[0],f]));
+const INB_GRP=[['الأساسيات',['weight','smm','bfm','pbf','bmi','score']],['مكونات الجسم',['tbw','protein','mineral']],['التحكم والمؤشرات',['target','wctl','fctl','mctl','whr','vfl','phase','smi']],['العضل لكل جزء',SEGS.flatMap(s=>['m_'+s[0],'mp_'+s[0]])],['الدهون لكل جزء',SEGS.flatMap(s=>['f_'+s[0],'fp_'+s[0]])]];
+
+/* image store */
+const IDB={p:null,
+  open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('gymlog-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('inb');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async tx(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('inb',mode),q=fn(t.objectStore('inb'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})},
+  put(k,v){return this.tx('readwrite',s=>s.put(v,k))},get(k){return this.tx('readonly',s=>s.get(k))},del(k){return this.tx('readwrite',s=>s.delete(k))}
+};
+const blobURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+const urlBlob=u=>fetch(u).then(r=>r.blob());
+
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector('script[data-src="'+src+'"]'))return res();const s=document.createElement('script');s.src=src;s.dataset.src=src;s.onload=res;s.onerror=()=>rej(new Error('script'));document.head.appendChild(s)})}
+async function fileCanvas(file){
+  const cv=document.createElement('canvas'),x=cv.getContext('2d');
+  if(file.type==='application/pdf'||/\.pdf$/i.test(file.name||'')){
+    await loadScript(VEN+'pdf/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=absU(VEN+'pdf/pdf.worker.min.js');
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,pg=await pdf.getPage(1),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:1600/v0.width});
+    cv.width=vp.width;cv.height=vp.height;x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);await pg.render({canvasContext:x,viewport:vp}).promise;return cv;
+  }
+  const u=URL.createObjectURL(file);try{
+    const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u});
+    const k=Math.min(1,3000/Math.max(im.naturalWidth,im.naturalHeight));cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);x.drawImage(im,0,0,cv.width,cv.height);return cv;
+  }finally{URL.revokeObjectURL(u)}
+}
+function inbBounds(cv){
+  const W=cv.width,H=cv.height,d=cv.getContext('2d').getImageData(0,0,W,H).data;
+  const red=(i)=>{const r=d[i],g=d[i+1],b=d[i+2];return r>95&&g<110&&r-g>50&&r-b>45};
+  const cl=[];
+  for(let y=0;y<H;y++){let n=0;const o=y*W*4;for(let xx=0;xx<W;xx+=2)if(red(o+xx*4))n++;n*=2;
+    if(n>W*.4){if(cl.length&&y-cl[cl.length-1].b<=2)cl[cl.length-1].b=y;else cl.push({a:y,b:y})}}
+  const th=cl.filter(c=>c.b-c.a+1<W*.015);if(th.length<2)return null;
+  const span=c=>{let lo=W,hi=-1;for(let y=c.a;y<=c.b;y++){const o=y*W*4;for(let xx=0;xx<W;xx++)if(red(o+xx*4)){if(xx<lo)lo=xx;break}for(let xx=W-1;xx>=0;xx--)if(red(o+xx*4)){if(xx>hi)hi=xx;break}}return [lo,hi]};
+  const top=th[0],bots=th.filter(c=>{const s=span(c);return s[1]-s[0]>W*.75&&c.a>top.b+H*.2});if(!bots.length)return null;
+  const bot=bots[bots.length-1],s=span(bot);
+  return {yt:(top.a+top.b)/2,yb:(bot.a+bot.b)/2,x0:s[0],x1:s[1]};
+}
+function inbParse(k,t){
+  t=String(t||'');
+  if(k==='date'){const m=t.match(/(20\d\d)\D{0,2}(\d\d)\D{0,2}(\d\d)/);return m&&+m[2]>=1&&+m[2]<=12&&+m[3]>=1&&+m[3]<=31?m[1]+'-'+m[2]+'-'+m[3]:null}
+  let dg=t.replace(/[^0-9]/g,'');if(!dg)return null;
+  if(k==='height')return +dg.slice(0,3)||null;if(k==='age')return +dg.slice(0,2)||null;
+  const f=INBF[k],dec=f[3];while(dg.length<=dec)dg='0'+dg;
+  let v=dec?+(dg.slice(0,-dec)+'.'+dg.slice(-dec)):+dg;
+  if(v>f[5]&&dec===0&&dg.length>2)v=+dg.slice(0,2);
+  if(/-/.test(t)&&f[4]<0)v=-v;
+  return Math.round(v*100)/100;
+}
+function inbCheck(v){
+  const bad=new Set(),near=(a,b,t)=>Math.abs(a-b)<=t,has=(...k)=>k.every(x=>typeof v[x]==='number');
+  INB_F.forEach(f=>{const x=v[f[0]];if(typeof x!=='number'||x<f[4]||x>f[5])bad.add(f[0])});
+  if(has('tbw','protein','mineral','bfm','weight')&&!near(v.tbw+v.protein+v.mineral+v.bfm,v.weight,.4)){['weight','bfm','tbw','protein','mineral'].forEach(k=>bad.add(k))}
+  if(has('bfm','weight','pbf')&&!near(v.bfm/v.weight*100,v.pbf,.6)){bad.add('pbf');bad.add('bfm')}
+  if(has('weight','bmi')&&v.h&&!near(v.weight/Math.pow(v.h/100,2),v.bmi,.4))bad.add('bmi');
+  if(has('target','weight','wctl')){const w=Math.round((v.target-v.weight)*10)/10;if(near(Math.abs(v.wctl),Math.abs(w),.15))v.wctl=w;else bad.add('wctl')}
+  if(has('wctl','fctl','mctl')&&!near(v.fctl+v.mctl,v.wctl,.15)){if(near(-v.fctl+v.mctl,v.wctl,.15))v.fctl=-v.fctl;else{bad.add('fctl');bad.add('mctl')}}
+  SEGS.forEach(s=>{if(v['m_'+s[0]]==null)bad.add('m_'+s[0])});
+  return bad;
+}
+async function inbRead(file,prog){
+  const cv=await fileCanvas(file),B=inbBounds(cv);
+  const crop=document.createElement('canvas');
+  let rect;
+  if(B){const sx=(B.x1-B.x0)/(INB_REF[3]-INB_REF[2]),sy=(B.yb-B.yt)/(INB_REF[1]-INB_REF[0]);rect={sx:sx,sy:sy,x0:B.x0,yt:B.yt};}
+  /* stored copy of the report */
+  let top=0,left=0,w=cv.width,h=cv.height;
+  if(rect){top=Math.max(0,Math.round(rect.yt-INB_REF[0]*rect.sy));left=Math.max(0,Math.round(rect.x0));w=Math.min(cv.width-left,Math.round((INB_REF[3]+1)*rect.sx));h=Math.min(cv.height-top,Math.round((B.yb-top)+30*rect.sy))}
+  const k=Math.min(1,1100/w);crop.width=Math.round(w*k);crop.height=Math.round(h*k);const cx=crop.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,crop.width,crop.height);cx.drawImage(cv,left,top,w,h,0,0,crop.width,crop.height);
+  const blob=await new Promise(r=>crop.toBlob(r,'image/jpeg',.82));
+  if(!rect)return {v:{},thumbs:{},blob:blob,found:false};
+  prog&&prog(0,1);
+  await loadScript(VEN+'tess/tesseract.min.js');
+  const wk=await Tesseract.createWorker('eng',1,{workerPath:absU(VEN+'tess/worker.min.js'),corePath:absU(VEN+'tess/'),langPath:absU(VEN+'tess'),gzip:true,cacheMethod:'write'});
+  await wk.setParameters({tessedit_char_whitelist:'0123456789.-kgcm%:',tessedit_pageseg_mode:'7'});
+  const v={},raw={},thumbs={},keys=Object.keys(INB_BOX);
+  const ocr=async(key,O)=>{
+    const b=INB_BOX[key],X=rect.x0+(b[0]-INB_REF[2])*rect.sx,Y=rect.yt+(b[1]-INB_REF[0])*rect.sy,BW=(b[2]-b[0])*rect.sx,BH=(b[3]-b[1])*rect.sy;
+    const TH=O.h,s=TH/BH,c=document.createElement('canvas');c.width=Math.round(BW*s)+24;c.height=TH+24;const q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,c.width,c.height);q.imageSmoothingQuality='high';q.drawImage(cv,X,Y,BW,BH,12,12,BW*s,TH);
+    if(!thumbs[key])thumbs[key]=c.toDataURL('image/jpeg',.7);
+    if(O.th){const id=q.getImageData(0,0,c.width,c.height),p=id.data;for(let j=0;j<p.length;j+=4){const l=.299*p[j]+.587*p[j+1]+.114*p[j+2];const o=l<O.th?0:255;p[j]=p[j+1]=p[j+2]=o}q.putImageData(id,0,0)}
+    const r=await wk.recognize(c);const t=r.data.text.trim();return {t:t,v:inbParse(key,t)};
+  };
+  const CF=window.INB_CF||[{h:48,th:0},{h:40,th:0},{h:64,th:150},{h:64,th:0},{h:48,th:150}];
+  const votes={};let done=0,total=keys.length*2;
+  for(const key of keys){votes[key]=[];for(const O of CF.slice(0,2)){const r=await ocr(key,O);votes[key].push(r);raw[key]=raw[key]||r.t;done++;prog&&prog(done,total)}}
+  const ok=(k,x)=>{if(x==null)return false;if(k==='date')return true;if(k==='height')return x>=120&&x<=230;if(k==='age')return x>=8&&x<=99;const f=INBF[k];return f&&x>=f[4]&&x<=f[5]};
+  const unsure=keys.filter(k=>{const a=votes[k];return !(a[0].v!=null&&a[0].v===a[1].v&&ok(k,a[0].v))});
+  total=done+unsure.length*(CF.length-2);prog&&prog(done,total);
+  for(const key of unsure)for(const O of CF.slice(2)){votes[key].push(await ocr(key,O));done++;prog&&prog(done,total)}
+  for(const key of keys){const cnt=new Map();votes[key].forEach((r,i)=>{if(r.v==null)return;const kk=String(r.v);const c=cnt.get(kk)||{v:r.v,n:0,ok:ok(key,r.v),first:i};c.n++;cnt.set(kk,c)});
+    const best=[...cnt.values()].sort((a,b)=>(b.ok-a.ok)||(b.n-a.n)||(a.first-b.first))[0];v[key]=best?best.v:null}
+  await wk.terminate();
+  return {v:v,raw:raw,thumbs:thumbs,blob:blob,found:true};
+}
+
+window.inbRead=inbRead;
+/* data */
+const inbList=()=>Object.values(S.inbody||{}).filter(r=>r&&r.date&&r.v).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.t||0)-(b.t||0));
+function inbPrev(r){const L=inbList(),i=L.findIndex(x=>x.id===r.id);return i>0?L[i-1]:null}
+const PBF=()=>F()?[18,28]:[10,20],WHRMAX=()=>F()?.85:.90;
+const sgn=d=>(d>0?'+':'')+fw(Math.round(d*10)/10);
+const T2=(a,e)=>isEN()?e:a;
+function inbInsights(r,p){
+  const v=r.v,o=[],goal=S.profile&&S.profile.goal,P=PBF(),num=x=>typeof x==='number',r1=x=>fw(Math.round(x*10)/10);
+  if(num(v.pbf)){if(v.pbf>P[1])o.push(['warn',T2('نسبة دهونك '+fw(v.pbf)+'%، فوق المدى الطبيعي ('+P[0]+'–'+P[1]+'%).','Your body fat is '+fw(v.pbf)+'%, above the healthy range ('+P[0]+'–'+P[1]+'%).')+(num(v.fctl)&&v.fctl<0?' '+T2('الجهاز يقترح تنزّل '+fw(-v.fctl)+' كجم دهون'+(num(v.mctl)&&v.mctl>0?' وتزيد '+fw(v.mctl)+' كجم عضل':' وتحافظ على عضلك')+'.','InBody suggests losing '+fw(-v.fctl)+' kg of fat'+(num(v.mctl)&&v.mctl>0?' and gaining '+fw(v.mctl)+' kg of muscle':' while keeping your muscle')+'.'):'')]);
+    else if(v.pbf<P[0])o.push(['info',T2('نسبة دهونك '+fw(v.pbf)+'%، تحت المدى الطبيعي ('+P[0]+'–'+P[1]+'%). لا تنزّل أكثر.','Your body fat is '+fw(v.pbf)+'%, below the healthy range ('+P[0]+'–'+P[1]+'%). Don\u2019t cut further.')]);
+    else o.push(['good',T2('نسبة دهونك '+fw(v.pbf)+'%، ضمن المدى الطبيعي ('+P[0]+'–'+P[1]+'%).','Your body fat is '+fw(v.pbf)+'%, within the healthy range ('+P[0]+'–'+P[1]+'%).')])}
+  const mp=SEGS.map(s=>v['mp_'+s[0]]).filter(num);
+  if(mp.length===5){const a=Math.round(sum(mp)/5);o.push(a>=110?['good',T2('عضلك فوق المعدل لطولك ووزنك ('+a+'% من الطبيعي).','Your muscle is above average for your height and weight ('+a+'% of standard).')]:a>=90?['good',T2('عضلك ضمن الطبيعي ('+a+'% من المعدل).','Your muscle is in the normal range ('+a+'% of standard).')]:['warn',T2('عضلك أقل من المعدل ('+a+'%). تمارين المقاومة والبروتين أولويتك.','Your muscle is below average ('+a+'%). Strength training and protein come first.')])}
+  if(p){const dM=num(v.smm)&&num(p.v.smm)?v.smm-p.v.smm:null,dF=num(v.bfm)&&num(p.v.bfm)?v.bfm-p.v.bfm:null,days=Math.max(1,Math.round((pd(r.date)-pd(p.date))/864e5));
+    if(dM!=null&&dF!=null){const per=T2(' خلال '+days+' يوم',' over '+days+' days');
+      if(dM>.05&&dF<-.05)o.push(['good',T2('إعادة تشكيل: زاد عضلك '+r1(dM)+' كجم ونزلت دهونك '+r1(-dF)+' كجم'+per+'.','Recomposition: +'+r1(dM)+' kg muscle and −'+r1(-dF)+' kg fat'+per+'.')]);
+      else if(dM>.05&&dF>.05)o.push([goal==='تنشيف'?'warn':'info',T2('زاد العضل '+sgn(dM)+' كجم والدهون '+sgn(dF)+' كجم'+per+'.','Muscle '+sgn(dM)+' kg and fat '+sgn(dF)+' kg'+per+'.')+(goal==='تنشيف'?' '+T2('هدفك تنشيف، فالدهون لازم تنزل: راجع أكلك.','Your goal is a cut, so fat should drop. Review your diet.'):'')]);
+      else if(dM<-.05&&dF<-.05)o.push(['warn',T2('نزل وزنك بس خسرت '+r1(-dM)+' كجم عضل'+per+'. زِد البروتين وخلك على الأوزان الثقيلة.','You lost weight, but also '+r1(-dM)+' kg of muscle'+per+'. Eat more protein and keep lifting heavy.')]);
+      else if(dF>.05)o.push(['warn',T2('زادت دهونك '+sgn(dF)+' كجم'+per+' والعضل ما زاد.','Fat '+sgn(dF)+' kg'+per+' with no muscle gain.')]);
+      else o.push(['info',T2('العضل '+sgn(dM)+' كجم والدهون '+sgn(dF)+' كجم'+per+'.','Muscle '+sgn(dM)+' kg and fat '+sgn(dF)+' kg'+per+'.')]);
+      if(dM>0&&days>=20){const m=dM/days*30;if(m>1.2)o.push(['info',T2('زيادة العضل '+r1(m)+' كجم بالشهر سريعة، غالبًا جزء منها ماء. الطبيعي 0.5–1 كجم.','Gaining '+r1(m)+' kg of muscle a month is fast; part of it is likely water. 0.5–1 kg is typical.')])}}
+  }
+  const lr=(a,b,ar,en)=>{if(!num(v[a])||!num(v[b]))return;const d=(v[b]-v[a])/Math.min(v[a],v[b])*100;if(Math.abs(d)>=5)o.push(['warn',T2(ar+' اليمين واليسار فيها فرق '+Math.round(Math.abs(d))+'%، '+(d>0?'اليمين':'اليسار')+' أقوى. ابدأ بالجهة الأضعف في تمارين الدمبل.','Your '+en+' differ by '+Math.round(Math.abs(d))+'%; the '+(d>0?'right':'left')+' side is stronger. Start dumbbell sets with the weaker side.')])};
+  const n0=o.length;lr('m_la','m_ra','يدك','arms');lr('m_ll','m_rl','رجولك','legs');
+  if(o.length===n0&&num(v.m_la)&&num(v.m_ll))o.push(['good',T2('جهة اليمين واليسار متوازنة.','Your left and right sides are balanced.')]);
+  if(num(v.mp_la)&&num(v.mp_ll)){const up=(v.mp_la+v.mp_ra)/2,lo=(v.mp_ll+v.mp_rl)/2;if(up-lo>=4){let t=T2('رجولك ('+Math.round(lo)+'%) أقل من الجزء العلوي ('+Math.round(up)+'%).','Your legs ('+Math.round(lo)+'%) trail your upper body ('+Math.round(up)+'%).');const legs=legSets();if(legs!=null)t+=' '+T2('جولات الأرجل عندك '+legs+' بالأسبوع'+(legs<10?'، زِدها لـ 10 أو أكثر.':'.'),'You do '+legs+' leg sets a week'+(legs<10?'; aim for 10 or more.':'.'));o.push(['warn',t])}else if(lo-up>=4)o.push(['info',T2('الجزء العلوي ('+Math.round(up)+'%) أقل من رجولك ('+Math.round(lo)+'%). اهتم بالصدر والظهر والأكتاف.','Your upper body ('+Math.round(up)+'%) trails your legs ('+Math.round(lo)+'%). Prioritize chest, back and shoulders.')])}
+  if(num(v.fp_tr)&&v.fp_tr>=180)o.push(['warn',T2('أغلب دهونك في منطقة البطن ('+Math.round(v.fp_tr)+'% من الطبيعي).','Most of your fat sits around the trunk ('+Math.round(v.fp_tr)+'% of standard).')+(num(v.whr)&&v.whr>WHRMAX()?' '+T2('ونسبة الخصر للورك '+fw(v.whr)+'، فوق '+WHRMAX().toFixed(2)+'.','Waist-hip ratio is '+fw(v.whr)+', above '+WHRMAX().toFixed(2)+'.'):'')]);
+  else if(num(v.whr)&&v.whr>WHRMAX())o.push(['warn',T2('نسبة الخصر للورك '+fw(v.whr)+'، فوق الحد '+WHRMAX().toFixed(2)+'.','Waist-hip ratio is '+fw(v.whr)+', above '+WHRMAX().toFixed(2)+'.')]);
+  if(num(v.vfl))o.push(v.vfl>=10?['warn',T2('الدهون الحشوية مستوى '+v.vfl+'، 10 أو أعلى. هذي الدهون حول الأعضاء ونزولها أولوية.','Visceral fat level '+v.vfl+' is 10 or higher. It surrounds your organs, so bringing it down comes first.')]:['good',T2('الدهون الحشوية مستوى '+v.vfl+'، تحت 10.','Visceral fat level '+v.vfl+', under 10.')]);
+  if(num(v.score)&&p&&num(p.v.score)&&v.score!==p.v.score)o.push([v.score>p.v.score?'good':'info',T2('درجة InBody '+(v.score>p.v.score?'ارتفعت':'نزلت')+' من '+p.v.score+' إلى '+v.score+'.','InBody score '+(v.score>p.v.score?'rose':'fell')+' from '+p.v.score+' to '+v.score+'.')]);
+  if(goal==='تضخيم'&&num(v.pbf)&&v.pbf>P[1])o.push(['info',T2('هدفك تضخيم، بس نسبة دهونك عالية. فكّر تنشّف أول ثم تضخّم.','Your goal is a bulk, but your body fat is high. Consider cutting first, then bulking.')]);
+  return o;
+}
+function legSets(){try{const e=new Date(),s=new Date();s.setDate(s.getDate()-28);let n=0;const L=inR([s,new Date(e.getTime()+864e5)]);if(L.length<3)return null;L.forEach(q=>Object.keys(q.sets).forEach(id=>{if(EX[id]&&EX[id].m==='legs')n+=q.sets[id].length}));return Math.round(n/4)}catch(e){return null}}
+
+/* UI */
+const INBI={good:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6fcf97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',warn:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2b84b" stroke-width="2.4" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9.5" stroke-width="1.8"/></svg>',info:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fb8ff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5" stroke-width="1.8"/><path d="M12 11v6M12 7.5h.01"/></svg>'};
+function segColor(kind,p){if(typeof p!=='number')return '#3a3e43';if(kind==='m')return p<90?'#f2b84b':p<=110?(F()?'#c77aa0':'#5f8fd6'):(F()?'#e0457b':'#2f9e6a');return p<80?'#8fb8ff':p<=160?(F()?'#b98aa2':'#8a8f96'):p<=220?'#f2994a':'#e0483f'}
+function segFig(v,kind){
+  const K=kind==='m'?'mp_':'fp_',KG=kind==='m'?'m_':'f_',c=s=>segColor(kind,v[K+s]);
+  const lab=(s,x,y,al)=>{const kg=v[KG+s],p=v[K+s];return '<text x="'+x+'" y="'+y+'" text-anchor="'+al+'" class="sgk">'+(typeof kg==='number'?fw(kg):'–')+'</text><text x="'+x+'" y="'+(y+15)+'" text-anchor="'+al+'" class="sgp">'+(typeof p==='number'?fw(p)+'%':'')+'</text>'};
+  /* figure faces the viewer: person's left is on the reader's left, as on the report */
+  return '<svg viewBox="0 0 300 250" class="segfig" role="img" aria-label="'+(kind==='m'?'العضل':'الدهون')+' لكل جزء">'+
+   '<circle cx="150" cy="26" r="17" fill="#2c3034"/>'+
+   '<rect x="118" y="48" width="64" height="92" rx="16" fill="'+c('tr')+'"/>'+
+   '<rect x="92" y="52" width="22" height="86" rx="11" fill="'+c('la')+'" transform="rotate(8 103 52)"/>'+
+   '<rect x="186" y="52" width="22" height="86" rx="11" fill="'+c('ra')+'" transform="rotate(-8 197 52)"/>'+
+   '<rect x="121" y="144" width="27" height="96" rx="12" fill="'+c('ll')+'"/>'+
+   '<rect x="152" y="144" width="27" height="96" rx="12" fill="'+c('rl')+'"/>'+
+   lab('la',60,82,'middle')+lab('ra',240,82,'middle')+lab('tr',150,96,'middle').replace(/class="sg/g,'fill="#141414" class="sg')+lab('ll',80,190,'middle')+lab('rl',220,190,'middle')+
+   '<text x="14" y="244" class="sgs">يسار</text><text x="286" y="244" text-anchor="end" class="sgs">يمين</text></svg>';
+}
+function spark(L,key,lab,unit,better){
+  const pts=L.filter(r=>typeof r.v[key]==='number').map(r=>({d:r.date,v:r.v[key]}));if(!pts.length)return '';
+  const l=pts[pts.length-1],f=pts[0],d=l.v-f.v,W=150,H=46,mn=Math.min(...pts.map(p=>p.v)),mx=Math.max(...pts.map(p=>p.v)),rg=mx-mn||1;
+  const X=i=>pts.length<2?W/2:6+i*(W-12)/(pts.length-1),Y=x=>H-6-(x-mn)/rg*(H-12);
+  const path=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join('');
+  const cls=Math.abs(d)<.05||!better?'':(d>0)===(better>0)?'g':'b';
+  return '<div class="spk"><span>'+lab+'</span><b class="d" dir="ltr">'+fw(l.v)+'<small>'+unit+'</small></b>'+(pts.length>1?'<em class="'+cls+'" dir="ltr">'+sgn(d)+'</em>':'')+'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="height:46px;width:100%"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+pts.map((p,i)=>'<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="2.6" fill="currentColor"/>').join('')+'</svg></div>';
+}
+function inbTile(lab,val,unit,d,good,st){
+  return '<div class="itile"><span>'+lab+'</span><b class="d" dir="ltr">'+(val==null?'–':fw(val))+'<small>'+unit+'</small></b>'+(d!=null&&Math.abs(d)>=.05?'<em class="'+(good==null?'':good?'g':'b')+'" dir="ltr">'+sgn(d)+'</em>':'')+(st?'<i class="st '+st[0]+'">'+st[1]+'</i>':'')+'</div>';
+}
+function inbPanel(){
+  const L=inbList(),r=L[L.length-1],up='<label class="btn inb-up" for="inb-file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>'+g('أرفق تقرير','أرفقي تقرير')+'</label>';
+  let x='<div class="panel inb" id="s-inb"><div class="inbh"><div><h3>InBody</h3><p class="sub">تحليل تركيب جسمك من تقاريرك</p></div>'+up+'</div>';
+  if(!r)return x+'<div class="inbe"><p>'+T2(g('أرفق','أرفقي')+' تقرير InBody، صورة أو PDF، والموقع يقرأ الأرقام ويطلع لك التحليل هنا.','Add an InBody report, as an image or PDF, and the site reads the numbers and shows your analysis here.')+'</p><button class="btn" id="inb-manual">'+g('أو دخّل الأرقام بنفسك','أو دخّلي الأرقام بنفسك')+'</button></div></div>';
+  const v=r.v,p=inbPrev(r),pv=p?p.v:{},D=k=>typeof v[k]==='number'&&typeof pv[k]==='number'?v[k]-pv[k]:null,goal=S.profile&&S.profile.goal,P=PBF();
+  const st=(val,lo,hi)=>typeof val!=='number'?null:val>hi?['hi','مرتفع']:val<lo?['lo','منخفض']:['ok','طبيعي'];
+  const ht=v.h||(S.profile&&S.profile.height);const wr=ht?[18.5*Math.pow(ht/100,2),25*Math.pow(ht/100,2)]:null;
+  x+='<div class="inbtop"><div class="ring">'+ring(v.score)+'</div><div><p class="k">آخر تقرير</p><b>'+fmtD.format(pd(r.date))+'</b>'+(p?'<p class="k">مقارنة بتقرير '+fmtD.format(pd(p.date))+'</p>':'<p class="k">أول تقرير لك</p>')+'</div></div>';
+  x+='<div class="itiles">'+inbTile('الوزن',v.weight,'كجم',D('weight'),goal==='تضخيم'?D('weight')>0:goal==='تنشيف'?D('weight')<0:null,wr?st(v.weight,wr[0],wr[1]):null)+inbTile('العضل الهيكلي',v.smm,'كجم',D('smm'),D('smm')>0,null)+inbTile('كتلة الدهون',v.bfm,'كجم',D('bfm'),D('bfm')<0,null)+inbTile('نسبة الدهون',v.pbf,'%',D('pbf'),D('pbf')<0,st(v.pbf,P[0],P[1]))+inbTile('الدهون الحشوية',v.vfl,'',D('vfl'),D('vfl')<0,typeof v.vfl==='number'?(v.vfl>=10?['hi','مرتفع']:['ok','طبيعي']):null)+inbTile('الخصر للورك',v.whr,'',D('whr'),D('whr')<0,typeof v.whr==='number'?(v.whr>WHRMAX()?['hi','مرتفع']:['ok','طبيعي']):null)+'</div>';
+  if(typeof v.weight==='number'&&typeof v.smm==='number'&&typeof v.bfm==='number'){const o=Math.max(0,v.weight-v.smm-v.bfm),a=v.smm/v.weight*100,b=v.bfm/v.weight*100;
+    x+='<div class="comp"><div class="cbar"><i style="width:'+a.toFixed(1)+'%" class="cbm"></i><i style="width:'+b.toFixed(1)+'%" class="cbf"></i><i style="width:'+(100-a-b).toFixed(1)+'%" class="cbo"></i></div><div class="cleg"><span><i class="cbm"></i>عضل '+fw(v.smm)+'</span><span><i class="cbf"></i>دهون '+fw(v.bfm)+'</span><span><i class="cbo"></i>عظام وماء وأعضاء '+fw(Math.round(o*10)/10)+'</span></div></div>'}
+  const sk=ui.isg||'m';
+  x+='<div class="segh"><h4>كل جزء من جسمك</h4><div class="seg2"><button data-isg="m" aria-pressed="'+(sk==='m')+'">العضل</button><button data-isg="f" aria-pressed="'+(sk==='f')+'">الدهون</button></div></div>'+segFig(v,sk)+
+   '<div class="sleg">'+(sk==='m'?[['#f2b84b',T2('أقل من 90%','Under 90%')],[F()?'#c77aa0':'#5f8fd6','طبيعي'],[F()?'#e0457b':'#2f9e6a',T2('فوق 110%','Over 110%')]]:[['#8fb8ff',T2('أقل','Low')],[F()?'#b98aa2':'#8a8f96','طبيعي'],['#f2994a',T2('زايد','Above')],['#e0483f',T2('عالي','High')]]).map(q=>'<span><i style="background:'+q[0]+'"></i>'+q[1]+'</span>').join('')+'</div>';
+  x+='<h4 class="ih">التحليل</h4><ul class="insl">'+inbInsights(r,p).map(q=>'<li class="'+q[0]+'">'+INBI[q[0]]+'<span>'+q[1]+'</span></li>').join('')+'</ul><p class="disc">تحليل استرشادي مبني على أرقام التقرير، ومو بديل عن مختص.</p>';
+  if(L.length>1)x+='<h4 class="ih">التطور</h4><div class="spks">'+spark(L,'weight','الوزن','كجم',goal==='تضخيم'?1:goal==='تنشيف'?-1:0)+spark(L,'smm','العضل','كجم',1)+spark(L,'bfm','الدهون','كجم',-1)+spark(L,'pbf','نسبة الدهون','%',-1)+'</div>';
+  else x+='<p class="sub" style="margin-top:12px">'+g('أرفق','أرفقي')+' تقرير ثاني بعد كم أسبوع وتطلع لك رسوم التطور والمقارنة.</p>';
+  x+='<h4 class="ih">تقاريرك</h4><div class="inbl">'+L.slice().reverse().map(q=>'<button data-inb="'+q.id+'"><span><b>'+fmtD.format(pd(q.date))+' '+pd(q.date).getFullYear()+'</b><small dir="ltr">'+[q.v.weight!=null?fw(q.v.weight)+' kg':'',q.v.pbf!=null?fw(q.v.pbf)+'%':''].filter(Boolean).join(' · ')+'</small></span><span class="sc">'+(q.v.score!=null?q.v.score:'')+'</span>'+CHEV+'</button>').join('')+'</div>';
+  return x+'</div>';
+}
+function ring(s){const n=typeof s==='number'?s:0,C=2*Math.PI*30;return '<svg viewBox="0 0 76 76" width="76" height="76"><circle cx="38" cy="38" r="30" fill="none" stroke="#33373c" stroke-width="7"/><circle cx="38" cy="38" r="30" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(C*n/100).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 38 38)"/><text x="38" y="44" text-anchor="middle" font-family="Oswald,Changa" font-weight="600" font-size="22" fill="currentColor">'+(typeof s==='number'?s:'–')+'</text></svg><span>'+T2('درجة InBody','InBody score')+'</span>'}
+
+/* upload + review */
+async function inbFile(file){
+  if(!file)return;ui.inb={step:'read',n:0,N:1};renderInbOV();showOV();
+  let res;try{res=await inbRead(file,(i,N)=>{if(ui.inb&&ui.inb.step==='read'){ui.inb.n=i;ui.inb.N=N;const pb=$('#inb-pb');if(pb)pb.style.width=Math.round(i/N*100)+'%';const pt=$('#inb-pt');if(pt)pt.textContent=Math.round(i/N*100)+'%'}})}
+  catch(e){res={v:{},thumbs:{},blob:null,found:false,err:true};try{res.blob=file.type.startsWith('image/')?file:null}catch(_){}}
+  if(!ui.inb)return;
+  const v=res.v||{};const date=v.date&&v.date<=today()?v.date:today();
+  const vals={};INB_F.forEach(f=>{if(typeof v[f[0]]==='number')vals[f[0]]=v[f[0]]});
+  if(v.height)vals.h=v.height;else if(S.profile&&S.profile.height)vals.h=S.profile.height;
+  ui.inb={step:'rev',date:date,v:vals,thumbs:res.thumbs||{},blob:res.blob,found:res.found,err:res.err,bad:res.found?inbCheck(vals):new Set()};
+  renderInbOV();
+}
+function inbEdit(id){const r=S.inbody[id];if(!r)return;ui.inb={step:'rev',id:id,date:r.date,v:clone(r.v),thumbs:{},blob:null,found:true,edit:true,bad:inbCheck(clone(r.v))};renderInbOV();showOV()}
+function inbManual(){ui.inb={step:'rev',date:today(),v:{h:S.profile&&S.profile.height||null},thumbs:{},blob:null,found:false,manual:true,bad:new Set()};renderInbOV();showOV()}
+function renderInbOV(){
+  const I=ui.inb,o=ov();if(!I)return;
+  const hd='<div class="ovh"><button class="ib" data-inbx="1" aria-label="رجوع">'+CHEV+'</button><h2>'+T2('تقرير InBody','InBody report')+'</h2><span></span></div>';
+  if(I.step==='read'){o.innerHTML='<div class="ovi">'+hd+'<div class="inbread"><svg class="spin" viewBox="0 0 100 100" width="110" height="110"><circle cx="50" cy="50" r="46" fill="var(--a)"/><circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><circle cx="50" cy="50" r="14" fill="#c9ccd1"/><circle cx="50" cy="50" r="6" fill="#141517"/></svg><h3>أقرأ التقرير…</h3><div class="pbar"><i id="inb-pb" style="width:'+Math.round(I.n/I.N*100)+'%"></i></div><p id="inb-pt" class="sub2" >أول مرة تاخذ ثواني زيادة عشان تتحمّل أداة القراءة</p></div></div>';return}
+  const bad=I.bad,nb=[...bad].filter(k=>INBF[k]).length;
+  let msg;if(I.edit)msg='عدّل أي رقم واحفظ.';else if(I.manual)msg=g('دخّل الأرقام من تقريرك. اللي ما تعرفه خله فاضي.','دخّلي الأرقام من تقريرك. اللي ما تعرفينه خليه فاضي.');else if(!I.found)msg=g('ما قدرت أقرأ التقرير تلقائي. دخّل الأرقام بنفسك، وصورة التقرير بتنحفظ معها.','ما قدرت أقرأ التقرير تلقائي. دخّلي الأرقام بنفسك، وصورة التقرير بتنحفظ معها.');else msg=T2('قرأت '+Object.keys(I.v).filter(k=>INBF[k]).length+' رقم من التقرير.','Read '+Object.keys(I.v).filter(k=>INBF[k]).length+' numbers from the report.')+(nb?' '+T2(nb+' '+g('تحتاج تراجعها، معلّمة بالبرتقالي.','تحتاجين تراجعينها، معلّمة بالبرتقالي.'),nb+' need a check; they’re marked in orange.'):' '+T2(g('قارن كل رقم بالقصاصة اللي جنبه واحفظ.','قارني كل رقم بالقصاصة اللي جنبه واحفظي.'),'Compare each number with the clip beside it, then save.'));
+  let x='<div class="ovi">'+hd+'<p class="inbmsg'+(nb||(!I.found&&!I.edit&&!I.manual)?' w':'')+'">'+msg+'</p><div class="card2"><label class="fld">تاريخ التقرير<input type="date" id="inb-date" value="'+I.date+'" max="'+today()+'"></label></div>';
+  INB_GRP.forEach(gp=>{x+='<div class="card2"><h3>'+gp[0]+'</h3>'+gp[1].map(k=>{const f=INBF[k],val=I.v[k];return '<label class="irow'+(bad.has(k)?' bad':'')+'"><span class="il">'+f[1]+(f[2]?' <small>'+f[2]+'</small>':'')+'</span>'+(I.thumbs[k]?'<img src="'+I.thumbs[k]+'" alt="">':'<span></span>')+'<input type="text" inputmode="decimal" data-iv="'+k+'" value="'+(typeof val==='number'?val:'')+'" dir="ltr"></label>'}).join('')+'</div>'});
+  x+='<button class="save" id="inb-save" style="margin-top:18px">'+g('احفظ التقرير','احفظي التقرير')+'</button></div>';
+  o.innerHTML=x;
+}
+async function inbSave(){
+  const I=ui.inb;if(!I)return;const v={};
+  document.querySelectorAll('[data-iv]').forEach(i=>{const t=String(i.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.').replace('−','-').trim();if(t==='')return;const n=parseFloat(t);if(!isNaN(n))v[i.dataset.iv]=Math.round(n*100)/100});
+  if(I.v.h)v.h=I.v.h;
+  if(v.weight==null)return toast(g('اكتب الوزن على الأقل.','اكتبي الوزن على الأقل.'));
+  const dt=$('#inb-date').value;const date=/^\d{4}-\d{2}-\d{2}$/.test(dt)&&dt<=today()?dt:today();
+  const id=I.id||('i'+Date.now().toString(36));const old=S.inbody[id];
+  S.inbody=Object.assign({},S.inbody);S.inbody[id]={id:id,date:date,t:old?old.t:Date.now(),v:v,img:old?!!old.img:!!I.blob};
+  if(I.blob){try{await IDB.put(id,I.blob)}catch(e){S.inbody[id].img=false}}
+  persist('inbody');ui.inb=null;closeOV();toast('انحفظ التقرير');checkBadges(true);
+  if(ui.tab!=='stats')setTab('stats');renderStats();setTimeout(()=>{const t=$('#s-inb');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60);
+}
+async function inbOpen(id,cmp){
+  const r=S.inbody[id];if(!r)return;const L=inbList(),others=L.filter(q=>q.id!==id);
+  const pv=cmp?S.inbody[cmp]:inbPrev(r)||others[others.length-1]||null;ui.inbd={id:id,cmp:pv?pv.id:null};
+  let x='<div class="ovi"><div class="ovh"><button class="ib" data-stclose="1" aria-label="رجوع">'+CHEV+'</button><h2>'+fmtD.format(pd(r.date))+' '+pd(r.date).getFullYear()+'</h2><span></span></div>';
+  if(r.img)x+='<div class="inbimg" id="inb-img"><p class="sub2">أحمّل صورة التقرير…</p></div>';
+  if(others.length)x+='<div class="card2"><label class="fld">قارن مع<select id="inb-cmp">'+others.slice().reverse().map(q=>'<option value="'+q.id+'"'+(pv&&q.id===pv.id?' selected':'')+'>'+fmtD.format(pd(q.date))+' '+pd(q.date).getFullYear()+'</option>').join('')+'</select></label></div>';
+  INB_GRP.forEach(gp=>{const rows=gp[1].filter(k=>typeof r.v[k]==='number'||(pv&&typeof pv.v[k]==='number'));if(!rows.length)return;
+    x+='<div class="card2"><h3>'+gp[0]+'</h3><div class="ctab'+(pv?'':' one')+'"><span></span><span>هذا</span>'+(pv?'<span>'+fmtS.format(pd(pv.date))+'</span><span>الفرق</span>':'')+rows.map(k=>{const f=INBF[k],a=r.v[k],b=pv&&pv.v[k],d=typeof a==='number'&&typeof b==='number'?a-b:null;return '<span class="cl">'+f[1]+(f[2]?' <small>'+f[2]+'</small>':'')+'</span><b dir="ltr">'+(typeof a==='number'?fw(a):'–')+'</b>'+(pv?'<span dir="ltr">'+(typeof b==='number'?fw(b):'–')+'</span><em dir="ltr">'+(d==null||Math.abs(d)<.005?'':sgn(d))+'</em>':'')}).join('')+'</div></div>'});
+  x+='<div class="bk" style="margin-top:16px"><button class="btn" data-inbe="'+id+'">'+g('عدّل الأرقام','عدّلي الأرقام')+'</button><button class="btn danger" data-inbdel="'+id+'">'+g('احذف التقرير','احذفي التقرير')+'</button></div></div>';
+  ov().innerHTML=x;showOV();
+  if(r.img){try{const b=await IDB.get(id);const el=$('#inb-img');if(el){if(b){const u=URL.createObjectURL(b);el.innerHTML='<img src="'+u+'" alt="صورة التقرير">'}else el.innerHTML='<p class="sub2">صورة التقرير مو موجودة على هذا الجوال.</p>'}}catch(e){}}
+}
+async function inbDelete(id,b){
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=g('متأكد؟ اضغط مرة ثانية','متأكدة؟ اضغطي مرة ثانية');return}
+  S.inbody=Object.assign({},S.inbody);delete S.inbody[id];persist('inbody');try{await IDB.del(id)}catch(e){}
+  closeOV();toast('انحذف التقرير');renderStats();
+}
+async function inbImages(){const o={};for(const r of inbList())if(r.img){try{const b=await IDB.get(r.id);if(b)o[r.id]=await blobURL(b)}catch(e){}}return o}
+async function inbRestoreImages(m){let n=0;for(const id in (m||{})){if(!/^i[a-z0-9]+$/.test(id)||typeof m[id]!=='string'||!m[id].startsWith('data:image/'))continue;try{await IDB.put(id,await urlBlob(m[id]));n++}catch(e){}}return n}
+
 /* ---------- render ---------- */
 function renderHead(){applyTheme();const d=new Date();$('#h-date').textContent=WD[d.getDay()]+' '+fmtD.format(d);$('#h-title').textContent=S.profile&&S.profile.name?'هلا '+S.profile.name:'سجل التمرين';$('#w-undo').textContent=g('شيل آخر قرص','شيلي آخر قرص');$('#w-clr').textContent=g('صفّر','صفّري')}
 function renderData(){renderWeek();renderBWCard();renderDay();if(ui.tab==='log')renderLog();if(ui.tab==='stats')renderStats();if(ui.ex&&!$('#sheet').hidden)renderSheet(false)}
@@ -1977,6 +2318,11 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest('button,[data-i]');if(!b)return;const ds=b.dataset;
   if(ds.ob){if(ds.ob==='next')obNext();else{ui.ob.step--;renderOB()}return}
   if(ds.lang){S.settings.lang=ds.lang;persist('settings');if(ds.lang==='ar'){setTimeout(()=>location.reload(),150);return}applyLang();if(ui.ob)renderOB();else if(ui.st)renderSettings();renderHead();renderData();return}
+  if(ds.isg){ui.isg=ds.isg;const m=$('#s-inb');if(m)m.outerHTML=inbPanel();return}
+  if(ds.inb){inbOpen(ds.inb);return}
+  if(ds.inbe){inbEdit(ds.inbe);return}
+  if(ds.inbdel){inbDelete(ds.inbdel,b);return}
+  if(ds.inbx){ui.inb=null;closeOV();return}
   if(ds.pls){S.settings.plates=ds.pls;persist('settings');renderSettings();plateHit(20);return}
   if(ds.mm){ui.mmSel=ui.mmSel===ds.mm?null:ds.mm;const m=$('#s-mus');if(m)m.outerHTML=musclePanel();return}
   if(ds.mp){ui.mp=ds.mp;const m=$('#s-mus');if(m)m.outerHTML=musclePanel();return}
@@ -2014,6 +2360,8 @@ document.addEventListener('click',ev=>{
   switch(b.id){
     case 'sh-close':return closeEx();
     case 'focus':return openFocus();
+    case 'inb-save':return inbSave();
+    case 'inb-manual':return inbManual();
     case 'fx-close':return closeFocus();
     case 'fx-wp':fxW(1);plateHit(5,'#fbar');return;
     case 'fx-wm':return fxW(-1);
@@ -2045,13 +2393,15 @@ document.addEventListener('click',ev=>{
     case 'r-sub':rest.end-=15000;if(rest.iv)tick();return;
     case 'r-add':rest.end+=15000;rest.dur=Math.max(rest.dur,(rest.end-Date.now())/1000);if(rest.iv)tick();return;
     case 'r-skip':clearInterval(rest.iv);rest.iv=null;$('#rest').hidden=true;fxRest();return;
-    case 'dl':{const txt=payload();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='gym-log-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast(g('نزّلت النسخة. خلها في ملفاتك.','نزّلت النسخة. خليها في ملفاتك.'));return}
+    case 'dl':{inbImages().then(m=>{const txt=payload(m);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='gym-log-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast(g('نزّلت النسخة. خلها في ملفاتك.','نزّلت النسخة. خليها في ملفاتك.'))});return}
     case 'export':{const txt=payload();navigator.clipboard.writeText(txt).then(()=>toast(g('نسخت سجلك. الصقه في ملاحظة أو ملف عندك.','نسخت سجلك. الصقيه في ملاحظة أو ملف عندك.')),()=>toast('ما قدرت أنسخ هنا.'));return}
   }
 });
 function commitW(){const i=$('#wt-in');if(i.hidden)return;const v=parseFloat(String(i.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.'));if(!isNaN(v)&&v>=0&&v<1000)ui.plates=decompose(v);i.hidden=true;$('#wt-btn').hidden=false;drawBar(false);renderWeight();renderSheet(false)}
 $('#wt-in').addEventListener('blur',commitW);
 document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='inb-file'&&t.files&&t.files[0]){const f=t.files[0];t.value='';inbFile(f);return}
+  if(t.id==='inb-cmp'&&ui.inbd){inbOpen(ui.inbd.id,t.value);return}
   if(t.id==='imp'&&t.files&&t.files[0]){t.files[0].text().then(importText);t.value='';return}if(t.id==='lv-mode'){ui.lm=t.value;ui.la=today();ui.ls=null;renderLog()}else if(t.id==='lv-per'){ui.la=t.value;ui.ls=null;renderLog()}else if(t.id==='lv-date'){if(t.value&&t.value<=today()){ui.la=t.value;renderLog()}}else if(t.id==='cr'){ui.cr=t.value;drawChart()}});
 document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
   if(ds.f){const p=draftP();if(p)p[ds.f]=t.value;return}
