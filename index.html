@@ -59,8 +59,8 @@ h1,h2,h3,p{margin:0}
 .rest b{font-weight:600!important;font-size:32px!important}
 
 /* ----- 5 rubber floor + 3 time-of-day light ----- */
-body,.sheet,.ov{background-image:var(--floor)!important;background-size:220px 220px!important;background-position:0 0!important}
-.sheet,.ov{background-image:var(--tod),var(--floor)!important;background-size:100% 100%,220px 220px!important}
+body,.sheet,.ov{background-image:var(--floor)!important;background-size:280px 280px!important;background-position:0 0!important}
+.sheet,.ov{background-image:var(--tod),var(--floor)!important;background-size:100% 100%,280px 280px!important}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--tod);transition:background 2s}
 
 /* ----- 1 plate loading ----- */
@@ -96,7 +96,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .next .eq{width:40px;height:30px}
 
 /* ----- 7 splash ----- */
-#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:18px;background-color:#141517;background-image:var(--tod),var(--floor);background-size:100% 100%,220px 220px;transition:opacity .45s ease,visibility .45s}
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:18px;background-color:#141517;background-image:var(--tod),var(--floor);background-size:100% 100%,280px 280px;transition:opacity .45s ease,visibility .45s}
 #splash.out{opacity:0;visibility:hidden}
 #splash .sp-plate{width:150px;height:150px;animation:roll 1s cubic-bezier(.2,.8,.25,1) both;filter:drop-shadow(0 16px 24px rgba(0,0,0,.6))}
 @keyframes roll{from{transform:translateX(-60vw) rotate(-540deg)}}
@@ -118,7 +118,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 /* ----- 10 focus mode ----- */
 .sh-top{grid-template-columns:44px 1fr auto auto!important}
-.fx{position:fixed;inset:0;z-index:48;display:flex;flex-direction:column;background-color:#0e0f10;background-image:var(--tod),var(--floor);background-size:100% 100%,220px 220px;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));animation:ovin .25s ease}
+.fx{position:fixed;inset:0;z-index:48;display:flex;flex-direction:column;background-color:#0e0f10;background-image:var(--tod),var(--floor);background-size:100% 100%,280px 280px;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));animation:ovin .25s ease}
 :root[data-g=f] .fx{background-color:#150b11}
 .fx-top{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;max-width:560px;width:100%;margin:0 auto}
 .fx-top b{display:block;font:700 22px/1.15 Changa,sans-serif}
@@ -1817,13 +1817,27 @@ function renderStats(){
 /* ---------- look & feel ---------- */
 /* 5 rubber floor */
 function floorTile(f){
-  let s=f?7:3;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};
-  const C=f?['#7a5266','#b77a97','#9b6ad6','#e0457b','#c9a0b4','#5c3a4b']:['#5a5f66','#7b8088','#3d6fb5','#c9453e','#9aa0a6','#4a4e54'];
-  let o='';
-  for(let i=0;i<34;i++)o+='<circle cx="'+(R()*220).toFixed(1)+'" cy="'+(R()*220).toFixed(1)+'" r="'+(6+R()*16).toFixed(1)+'" fill="'+(f?'#2a1520':'#000')+'" opacity="'+(.05+R()*.08).toFixed(2)+'"/>';
-  for(let i=0;i<150;i++){const c=C[(R()*C.length)|0],x=R()*220,y=R()*220,r=.5+R()*1.3;
-    o+=R()<.5?'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="'+c+'" opacity="'+(.25+R()*.45).toFixed(2)+'"/>':'<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(r*1.8).toFixed(1)+'" height="'+(r*1.2).toFixed(1)+'" transform="rotate('+((R()*180)|0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="'+c+'" opacity="'+(.2+R()*.4).toFixed(2)+'"/>'}
-  return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220">'+o+'</svg>')+'")';
+  let sd=f?11:5;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  const I={
+    db:'<path d="M9 20h22"/><rect x="3" y="12" width="6" height="16" rx="2"/><rect x="31" y="12" width="6" height="16" rx="2"/><path d="M1 16v8M39 16v8"/>',
+    hex:'<path d="M12 20h16"/><path d="M5 13l4-3 4 3v14l-4 3-4-3z"/><path d="M27 13l4-3 4 3v14l-4 3-4-3z"/>',
+    pl:'<circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="3.5"/>',
+    bar:'<path d="M-14 20h68"/><rect x="-4" y="7" width="5" height="26" rx="1.5"/><rect x="2" y="11" width="4" height="18" rx="1"/><rect x="39" y="7" width="5" height="26" rx="1.5"/><rect x="34" y="11" width="4" height="18" rx="1"/>',
+    kb:'<path d="M13 15c0-9 14-9 14 0"/><path d="M10 17h20"/><circle cx="20" cy="27" r="11"/>',
+    rope:'<rect x="2" y="4" width="5" height="12" rx="2.5"/><rect x="33" y="4" width="5" height="12" rx="2.5"/><path d="M4.5 16c0 26 31 26 31 0"/>',
+    btl:'<rect x="13" y="9" width="14" height="28" rx="4"/><rect x="16" y="3" width="8" height="6" rx="1.5"/><path d="M13 18h14M13 28h14"/>',
+    sw:'<circle cx="20" cy="23" r="13"/><path d="M17 5h6M20 5v5M20 23l5-6M31 11l3-3"/>',
+    bench:'<path d="M2 18h36"/><rect x="2" y="14" width="36" height="5" rx="2"/><path d="M8 19v14M32 19v14M4 33h8M28 33h8"/>',
+    shoe:'<path d="M4 28V14c4 0 6 3 10 3l5-6 13 9c4 2 5 5 5 8z"/><path d="M4 28h33"/><path d="M15 17l3 2M18 14l3 2"/>'
+  };
+  const ks=Object.keys(I),col=f?'#ffbfdc':'#ffffff',acc=f?'#e0457b':'#d6362f';let o='';
+  const N=4,cell=280/N;let order=[];while(order.length<N*N)order=order.concat(ks.slice().sort(()=>R()-.5));
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const k=order[r*N+c],x=c*cell+cell/2+(r%2?cell/2:0)+(R()-.5)*14,y=r*cell+cell/2+(R()-.5)*14,rot=((R()-.5)*70)|0,sc=(k==='bar'?.62:.78)+R()*.22,a=R()<.12;
+    const g='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+rot+') scale('+sc.toFixed(2)+') translate(-20 -20)" fill="none" stroke="'+(a?acc:col)+'" stroke-opacity="'+(a?(f?.22:.2):(f?.1:.085))+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</g>';
+    o+=g;if(x>280-cell/2)o+=g.replace('translate('+x.toFixed(1),'translate('+(x-280).toFixed(1));
+  }
+  return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280">'+o+'</svg>')+'")';
 }
 /* 3 light by time of day */
 function todTint(f,h){
